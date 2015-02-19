@@ -33,3 +33,16 @@ To extract mentions from an nxml file:
   ```
   $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput /output/directory/filename.merged.txt /output/directory/mentions.csv'
   ```
+
+# Upcoming Changes
+
+The next release of ODIN, which will hopefully become available within a month, will include two important changes:
+* ODIN will output the extracted events in BioPAX format.
+* We will change the ODIN language to make it more declarative, which, in turn, will simplify the Scala code for most rule actions. 
+
+# Authors
+
+* Marco Valenzuela
+* Gustave Hahn-Powell
+* Mihai Surdeanu
+
