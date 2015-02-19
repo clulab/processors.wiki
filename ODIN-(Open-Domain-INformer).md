@@ -36,8 +36,9 @@ To extract mentions from an nxml file:
 
 # Upcoming Changes
 
-The next release of ODIN, which will hopefully become available within a month, will include two important changes:
-* ODIN will output the extracted events in BioPAX format.
+The next release of ODIN, which is scheduled to be released before the end of March, will include the following important changes:
+
+* ODIN will output the extracted events in BioPAX format, which will simplify the integration with other software.
 * We will change the ODIN language to make it more declarative, which, in turn, will simplify the Scala code for most rule actions. 
 
 # Authors
@@ -45,4 +46,3 @@ The next release of ODIN, which will hopefully become available within a month, 
 * Marco Valenzuela
 * Gustave Hahn-Powell
 * Mihai Surdeanu
-
