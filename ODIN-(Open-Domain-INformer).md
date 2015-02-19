@@ -14,6 +14,8 @@ ODIN aims to address these issues with a new language and framework. We follow t
 
 **Fast**: Our EE runtime is fast because our rules use trigger patterns, which generally use shallow lexico-morphological constraints, as starting points. Only when event triggers are detected, the matching of the more complex syntactic patterns for arguments is attempted. This guarantees quick executions. For example, in the real-world domain discussed below, ODIN processes 60 sentences/second on average (after the initial text processing pipeline) on a laptop with an i7 CPU and 16GB of RAM.
 
+See [these slides](http://surdeanu.info/mihai/talks/ODINintro.pdf) for a gentle introduction to the ODIN language with a few examples.
+
 # A Toy Domain
 
 This section illustrates the process of building an ODIN domain from scratch. _Coming soon!_
