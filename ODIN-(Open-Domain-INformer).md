@@ -20,7 +20,7 @@ This section illustrates the process of building an ODIN domain from scratch. _C
 
 # A Real-world Domain
 
-The first real-world domain where we used ODIN was a biomedical domain, part of DARPA's [Big Mechanism program](http://www.darpa.mil/Our_Work/I2O/Programs/Big_Mechanism.aspx). For this domain, we created a grammar that captures 10 different biochemical events, with an average of 11 rules per event type. All rules used for this grammar 
+The first real-world domain where we used ODIN was a biomedical domain, part of DARPA's [Big Mechanism program](http://www.darpa.mil/Our_Work/I2O/Programs/Big_Mechanism.aspx). For this domain, we created a grammar that captures 10 different biochemical events, with an average of 11 rules per event type. All rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/blob/master/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  
 
 To extract mentions from an nxml file:
 
