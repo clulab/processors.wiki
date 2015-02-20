@@ -30,16 +30,18 @@ All the rules used for this grammar are stored in [this directory](https://githu
 
 where the output file lists the extracted events (one per line). For each event, we report the number of times we have seen it in the input text, a pseudo-code representation of the event (formal BioPAX output coming soon!), and a concatenation of all sentences from which we extracted a mention of this event. 
 
-Try the above command line on this file ([`src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt`](https://github.com/sistanlp/processors/blob/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt)) for a quick test drive of ODIN!
+Try the above command line on this file ([`sample.txt`](https://github.com/sistanlp/processors/blob/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt)) for a quick test drive of ODIN!
+The above command should produce an output file with two different `Binding` events.
 
-To extract mentions from an nxml file:
+Most biomedical research publications are stored in [PubMed](http://www.ncbi.nlm.nih.gov/pubmed) in XML format. We are also releasing [our script](https://github.com/sistanlp/processors/blob/master/src/main/scripts/nxml_to_sections.sh) that converts this XML format to plain text, and concantenates only the abstract and the body (i.e., no references!) into a single text file. This script uses [nxml2txt](https://github.com/spyysalo/nxml2txt), so please install this software first. 
 
-1. Extract text from nxml file
+To use our script to convert a PubMed XML paper to plain text, please use this command line:
+
   ```
-  $ ./src/main/scripts/nxml_to_sections.sh <path_to_nxml_file> <output_directory>
+  $ ./src/main/scripts/nxml_to_sections.sh <absolute_path_to_input_file.nxml> <output_directory>
   ```
 
-2. Extract mentions from text file
+The above command produces an output file with the same prefix as the original `.nxml` file, but with the `.txt` extension. 
 
 # The ODIN Language
 
