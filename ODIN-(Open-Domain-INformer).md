@@ -43,6 +43,8 @@ To use our script to convert a PubMed XML paper to plain text, please use this c
 
 The above command produces an output file with the same prefix as the original `.nxml` file, but with the `.txt` extension. 
 
+**Note**: this effort is very much work in progress. If you are using it, help us make it better! Please report bugs, suggestions for better rules, etc.
+
 # The ODIN Language
 
 See [these slides](http://surdeanu.info/mihai/talks/ODINintro.pdf) for a gentle introduction to the ODIN language with a few examples.
