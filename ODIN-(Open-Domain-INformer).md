@@ -34,6 +34,10 @@ To extract mentions from an nxml file:
   $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput /output/directory/filename.merged.txt /output/directory/mentions.csv'
   ```
 
+# The ODIN Language
+
+Please see [this page](https://github.com/sistanlp/processors/wiki/ODIN-Language) for the specification of the ODIN language.
+
 # Upcoming Changes
 
 The next release of ODIN, which is scheduled to be released before the end of March, will include the following important changes:
