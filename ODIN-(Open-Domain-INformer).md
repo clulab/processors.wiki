@@ -41,7 +41,7 @@ The next release of ODIN, which is scheduled to be released before the end of Ma
 * ODIN will output the extracted events in BioPAX format, which will simplify the integration with other software.
 * We will change the ODIN language to make it more declarative, which, in turn, will simplify the Scala code for most rule actions. 
 
-# Authors
+# ODIN Authors
 
 * Marco Valenzuela
 * Gustave Hahn-Powell
