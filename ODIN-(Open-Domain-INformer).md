@@ -20,7 +20,14 @@ This section illustrates the process of building an ODIN domain from scratch. _C
 
 # A Real-world Domain
 
-The first real-world domain where we used ODIN was a biomedical domain, part of DARPA's [Big Mechanism program](http://www.darpa.mil/Our_Work/I2O/Programs/Big_Mechanism.aspx). For this domain, we created a grammar that captures 10 different biochemical events, with an average of 11 rules per event type. All rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/blob/master/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  
+The first real-world domain where we used ODIN was a biomedical domain, part of DARPA's [Big Mechanism program](http://www.darpa.mil/Our_Work/I2O/Programs/Big_Mechanism.aspx). For this domain, we created a grammar that captures 10 different biochemical events, with an average of 11 rules per event type. 
+
+All the rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/blob/master/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  (Yes, we are very aware that the code for actions is unnecessarily convoluted for now... We will fix this in the next ODIN release.) More importantly, we wrote a simple wrapper code that runs this domain on free text. The command line to run on a file containing free text is:
+
+  ```
+  $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput input_file_with_text.txt /output/directory/mentions.csv'
+  ```
+
 
 To extract mentions from an nxml file:
 
@@ -30,9 +37,6 @@ To extract mentions from an nxml file:
   ```
 
 2. Extract mentions from text file
-  ```
-  $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput /output/directory/filename.merged.txt /output/directory/mentions.csv'
-  ```
 
 # The ODIN Language
 
