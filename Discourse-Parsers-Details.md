@@ -1,6 +1,6 @@
 # How to regenerate the discourse models
 
-Note: this is of limited utility to regular users; but it might be useful for developers interested in modifying (i.e., retraining) the discourse parsers. 
+Note: this is of limited utility to regular users; but it might be useful to developers interested in modifying (i.e., retraining) the discourse parsers. 
 
 To regenerate the constituent-syntax model (slower but better), run this command:
 
