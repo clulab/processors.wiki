@@ -25,9 +25,12 @@ The first real-world domain where we used ODIN was a biomedical domain, part of 
 All the rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/blob/master/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  (Yes, we are very aware that the code for actions is unnecessarily convoluted for now... We will fix this in the next ODIN release.) More importantly, we wrote a simple wrapper code that runs this domain on free text. The command line to run on a file containing free text is:
 
   ```
-  $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput input_file_with_text.txt /output/directory/mentions.csv'
+  $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput input_file_with_text.txt output_file_with_extracted_events.csv'
   ```
 
+where the output file lists the extracted events (one per line). For each event, we report the number of times we have seen it in the input text, a pseudo-code representation of the event (formal BioPAX output coming soon!), and a concatenation of all sentences from which we extracted a mention of this event. 
+
+Try the above command line on this file ([`src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt`](https://github.com/sistanlp/processors/blob/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt)) for a quick test drive of ODIN!
 
 To extract mentions from an nxml file:
 
