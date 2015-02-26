@@ -17,7 +17,7 @@ For public releases outside of our group, remote publishing is required. For rem
   * Modify the `build.sbt` file. The `build.sbt` file in `processors` is already valid (you can use it as example for other projects!);
   * Add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 * Finally, to publish use this command: `sbt publishSigned`.
-* If this is a snapshot release (i.e., the version number contains `SNAPSHOT`, then you are done. Otherwise, you have to go to  https://oss.sonatype.org/ (click on the `Staging Repository` menu in the left menu bar) to "close", then "release" your project. This sends your release from the Sonatype server to Maven Central. See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html. 
+* If this is a snapshot release (i.e., the version number contains `SNAPSHOT`, then you are done. Otherwise, you have to go to  https://oss.sonatype.org/ (click on the `Staging Repositories` menu in the left menu bar) to "close", then "release" your project. This sends your release from the Sonatype server to Maven Central. See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html. 
 
 
 
