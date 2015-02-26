@@ -1,3 +1,6 @@
+How to Use Github for Processors
+================================
+
 1. Read a github tutorial. There are many good ones on the web. The trickiest thing with Git is understanding branches. This tutorial might be helpful: http://git-scm.com/book/en/Git-Branching-Branching-Workflows. This is a more detailed tutorial, if you really want to understand how things work (although the instructions below might be sufficient for most things): http://ftp.newartisans.com/pub/git.from.bottom.up.pdf. 
 
 2. To get a copy of `processors` and start working with git, please follow these steps:
@@ -81,4 +84,3 @@ fi
 	`git checkout -- .` or (if you added the alias above)
 
 	`git discard`
-
