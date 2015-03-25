@@ -16,7 +16,7 @@ ODIN aims to address these issues with a new language and framework. We follow t
 
 # A Toy Domain
 
-This section illustrates the process of building an ODIN domain from scratch. _Coming soon!_
+Please see this class for an example of a toy (yet complete!) domain: `edu.arizona.sista.odin.domains.toydomain.ToyDomainExample`
 
 # A Real-world Domain
 
@@ -53,10 +53,9 @@ Please see [this page](https://github.com/sistanlp/processors/wiki/ODIN-Language
 
 # Upcoming Changes
 
-The next release of ODIN, which is scheduled to be released before the end of March, will include the following important changes:
+The next release of ODIN, which is scheduled to be released before the end of April, will include the following important changes:
 
-* ODIN will output the extracted events in BioPAX format, which will simplify the integration with other software.
-* We will change the ODIN language to make it more declarative, which, in turn, will simplify the Scala code for most rule actions. 
+* ODIN will output the extracted events in both the BioPAX and Brat formats, which will simplify the integration with other software.
 
 # ODIN Authors
 
