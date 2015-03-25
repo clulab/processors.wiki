@@ -16,7 +16,7 @@ ODIN aims to address these issues with a new language and framework. We follow t
 
 # A Toy Domain
 
-Please see this class for an example of a toy (yet complete!) domain: `edu.arizona.sista.odin.domains.toydomain.ToyDomainExample`
+Please see this class for an example of a toy (yet complete!) domain: [`edu.arizona.sista.odin.domains.toydomain.ToyDomainExample`](https://github.com/sistanlp/processors/tree/master/src/main/scala/edu/arizona/sista/odin/domains/toydomain/ToyDomainExample.scala)
 
 # A Real-world Domain
 
