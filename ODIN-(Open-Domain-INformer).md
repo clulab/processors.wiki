@@ -20,9 +20,11 @@ Please see this class for an example of a toy (yet complete!) domain: [`edu.ariz
 
 # A Real-world Domain
 
+**Note**: This domain is stored in the `dryrun2015` tag. It is no longer available in the master branch!
+
 The first real-world domain where we used ODIN was a biomedical domain, part of DARPA's [Big Mechanism program](http://www.darpa.mil/Our_Work/I2O/Programs/Big_Mechanism.aspx). For this domain, we created a grammar that captures 10 different biochemical events, with an average of 11 rules per event type. 
 
-All the rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/blob/master/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  (Yes, we are very aware that the code for actions is unnecessarily convoluted for now... We will fix this in the next ODIN release.) More importantly, we wrote a simple wrapper code that runs this domain on free text. The command line to run on a file containing free text is:
+All the rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  (Yes, we are very aware that the code for actions is unnecessarily convoluted for now... We will fix this in the next ODIN release.) More importantly, we wrote a simple wrapper code that runs this domain on free text. The command line to run on a file containing free text is:
 
   ```
   $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput input_file_with_text.txt output_file_with_extracted_events.csv'
@@ -30,10 +32,10 @@ All the rules used for this grammar are stored in [this directory](https://githu
 
 where the output file lists the extracted events (one per line). For each event, we report the number of times we have seen it in the input text, a pseudo-code representation of the event (formal BioPAX output coming soon!), and a concatenation of all sentences from which we extracted a mention of this event. 
 
-Try the above command line on this file ([`sample.txt`](https://github.com/sistanlp/processors/blob/master/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt)) for a quick test drive of ODIN!
+Try the above command line on this file ([`sample.txt`](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt)) for a quick test drive of ODIN!
 The above command should produce an output file with two different `Binding` events.
 
-Most biomedical research publications are stored in [PubMed](http://www.ncbi.nlm.nih.gov/pubmed) in XML format. We are also releasing [our script](https://github.com/sistanlp/processors/blob/master/src/main/scripts/nxml_to_sections.sh) that converts this XML format to plain text, and concantenates only the abstract and the body (i.e., no references!) into a single text file. This script uses [nxml2txt](https://github.com/spyysalo/nxml2txt), so please install this software first. 
+Most biomedical research publications are stored in [PubMed](http://www.ncbi.nlm.nih.gov/pubmed) in XML format. We are also releasing [our script](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/scripts/nxml_to_sections.sh) that converts this XML format to plain text, and concantenates only the abstract and the body (i.e., no references!) into a single text file. This script uses [nxml2txt](https://github.com/spyysalo/nxml2txt), so please install this software first. 
 
 To use our script to convert a PubMed XML paper to plain text, please use this command line:
 
