@@ -12,52 +12,20 @@ ODIN aims to address these issues with a new language and framework. We follow t
 
 **Robust**: To recover from unavoidable syntactic errors, syntactic patterns can be can be freely mixed with surface, token-based patterns, using a language inspired by the [Allen Institute of Artificial Intelligence’s Tagger](https://github.com/allenai/taggers). These patterns match against information extracted by any of our `Processors`, namely a token’s part of speech, unnormalized or lemmatized form, named entity label, and the immediate incoming and outgoing edges in the syntactic graph. 
 
-**Fast**: Our EE runtime is fast because our rules use trigger patterns, which generally use shallow lexico-morphological constraints, as starting points. Only when event triggers are detected, the matching of the more complex syntactic patterns for arguments is attempted. This guarantees quick executions. For example, in the real-world domain discussed below, ODIN processes 60 sentences/second on average (after the initial text processing pipeline) on a laptop with an i7 CPU and 16GB of RAM.
+**Fast**: Our EE runtime is fast because our rules use trigger patterns, which generally use shallow lexico-morphological constraints, as starting points. Only when event triggers are detected, the matching of the more complex syntactic patterns for arguments is attempted. This guarantees quick executions. For example, in the real-world domain discussed below, ODIN processes more than 100 sentences/second on average (after the initial text processing pipeline) on a laptop with an i7 CPU and 16GB of RAM.
 
 # A Toy Domain
 
-Please see this class for an example of a toy (yet complete!) domain: [`edu.arizona.sista.odin.domains.toydomain.ToyDomainExample`](https://github.com/sistanlp/processors/tree/master/src/main/scala/edu/arizona/sista/odin/domains/toydomain/ToyDomainExample.scala)
+Please see this project for an example of a toy (yet complete!) domain:
+ [TO DO](http://todo.com)
 
 # A Real-world Domain
 
-**Note**: This domain is stored in the `dryrun2015` tag. It is no longer available in the master branch!
+For a complex, real-world domain built using Odin, please see our [`reach` project](https://github.com/clulab/reach)
 
-The first real-world domain where we used ODIN was a biomedical domain, part of DARPA's [Big Mechanism program](http://www.darpa.mil/Our_Work/I2O/Programs/Big_Mechanism.aspx). For this domain, we created a grammar that captures 10 different biochemical events, with an average of 11 rules per event type. 
+# The ODIN Rule Language and API
 
-All the rules used for this grammar are stored in [this directory](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015). The corresponding action code, i.e., what happens when a pattern matches, is in [this class](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/scala/edu/arizona/sista/odin/domains/bigmechanism/dryrun2015/DarpaActions.scala).  (Yes, we are very aware that the code for actions is unnecessarily convoluted for now... We will fix this in the next ODIN release.) More importantly, we wrote a simple wrapper code that runs this domain on free text. The command line to run on a file containing free text is:
-
-  ```
-  $ sbt 'run-main edu.arizona.sista.odin.domains.bigmechanism.dryrun2015.DARPAoutput input_file_with_text.txt output_file_with_extracted_events.csv'
-  ```
-
-where the output file lists the extracted events (one per line). For each event, we report the number of times we have seen it in the input text, a pseudo-code representation of the event (formal BioPAX output coming soon!), and a concatenation of all sentences from which we extracted a mention of this event. 
-
-Try the above command line on this file ([`sample.txt`](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/resources/edu/arizona/sista/odin/domains/bigmechanism/example/sample.txt)) for a quick test drive of ODIN!
-The above command should produce an output file with two different `Binding` events.
-
-Most biomedical research publications are stored in [PubMed](http://www.ncbi.nlm.nih.gov/pubmed) in XML format. We are also releasing [our script](https://github.com/sistanlp/processors/tree/dryrun2015/src/main/scripts/nxml_to_sections.sh) that converts this XML format to plain text, and concantenates only the abstract and the body (i.e., no references!) into a single text file. This script uses [nxml2txt](https://github.com/spyysalo/nxml2txt), so please install this software first. 
-
-To use our script to convert a PubMed XML paper to plain text, please use this command line:
-
-  ```
-  $ ./src/main/scripts/nxml_to_sections.sh <absolute_path_to_input_file.nxml> <output_directory>
-  ```
-
-The above command produces an output file with the same prefix as the original `.nxml` file, but with the `.txt` extension. 
-
-**Note**: this effort is very much work in progress. If you are using it, please help us make it better! Please report bugs, suggestions for better rules, etc.
-
-# The ODIN Language
-
-See [these slides](http://surdeanu.info/mihai/talks/ODINintro.pdf) for a gentle introduction to the ODIN language with a few examples.
-
-Please see [this page](https://github.com/sistanlp/processors/wiki/ODIN-Language) for the specification of the ODIN language.
-
-# Upcoming Changes
-
-The next release of ODIN, which is scheduled to be released before the end of April, will include the following important changes:
-
-* ODIN will output the extracted events in both the BioPAX and Brat formats, which will simplify the integration with other software.
+Please read the [Odin Manual](http://todo.com) for a thorough description of Odin's rule language and API.
 
 # ODIN Authors
 
