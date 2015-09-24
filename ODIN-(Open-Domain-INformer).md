@@ -17,7 +17,7 @@ ODIN aims to address these issues with a new language and framework. We follow t
 # A Toy Domain
 
 Please see this project for an example of a toy (yet complete!) domain:
- [TO DO](http://todo.com). We recommend starting from this project when building a new Odin domain.
+ [https://github.com/clulab/odin-examples](https://github.com/clulab/odin-examples). We recommend starting from this project when building a new Odin domain.
 
 # A Real-world Domain
 
