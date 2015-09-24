@@ -14,6 +14,10 @@ ODIN aims to address these issues with a new language and framework. We follow t
 
 **Fast**: Our EE runtime is fast because our rules use trigger patterns, which generally use shallow lexico-morphological constraints, as starting points. Only when event triggers are detected, the matching of the more complex syntactic patterns for arguments is attempted. This guarantees quick executions. For example, in the real-world domain discussed below, ODIN processes more than 100 sentences/second on average (after the initial text processing pipeline) on a laptop with an i7 CPU and 16GB of RAM.
 
+# The ODIN Rule Language and API
+
+Please read the [Odin Manual](http://surdeanu.info/mihai/papers/odin-manual-v1.0.pdf) for a thorough description of Odin's rule language and API.
+
 # A Toy Domain
 
 Please see this project for an example of a toy (yet complete!) domain:
@@ -22,10 +26,6 @@ Please see this project for an example of a toy (yet complete!) domain:
 # A Real-world Domain
 
 For a complex, real-world domain built using Odin, please see our [`reach` project](https://github.com/clulab/reach).
-
-# The ODIN Rule Language and API
-
-Please read the [Odin Manual](http://todo.com) for a thorough description of Odin's rule language and API.
 
 # ODIN Authors
 
