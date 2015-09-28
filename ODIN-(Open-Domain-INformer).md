@@ -16,7 +16,7 @@ ODIN aims to address these issues with a new language and framework. We follow t
 
 # The ODIN Rule Language and API
 
-Please read the [Odin Manual](http://surdeanu.info/mihai/papers/odin-manual-v1.0.pdf) for a thorough description of Odin's rule language and API.
+Please read the [Odin Manual](http://arxiv.org/abs/1509.07513) for a thorough description of Odin's rule language and API.
 
 # A Toy Domain
 
