@@ -1,3 +1,3 @@
 # Updates to manual
-- fix Example 18 (missing an `=` sign)
-- `[]` wildcard for token patterns
+- [x] fix Example 18 (missing an `=` sign)
+- [] Add discussion of `[]` wildcard for token patterns
