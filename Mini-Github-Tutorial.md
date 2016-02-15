@@ -7,7 +7,9 @@ How to Use Github for Processors
 
 	`git clone https://github.com/sistanlp/processors.git`
 
-3. By default you will be in the "master" branch. To see what local branches you have, and which one you are in, type (the branch marked with "*" is the branch you are in):
+	(Similar instructions exist for all other projects hosted in github.)
+
+3. By default you will be in the `master` branch. To see what local branches you have, and which one you are in, type (the branch marked with "*" is the branch you are in):
 
 	`git branch`
 
@@ -25,7 +27,11 @@ How to Use Github for Processors
 
 	`git push origin my_new_branch`
 
-7. When your changes are ready to be merged into the "master" branch, do:
+7. When your changes are ready to be merged into the `master` branch, check with your advisor about which protocol to use. For some projects that are more sensitive (e.g., `processors` or `reach`) merges into the `master` branch are handled using `pull requests`. Follow step 8 if you are in this situation. For other projects, merging into `master` may be directly allowed. In this situation, skip step 8 and follow step 9.
+
+8. If your supervisor indicated that your contributions must be merged into the `master` branch using a `pull request`, please follow the instructions in this page to initiate one: https://help.github.com/articles/using-pull-requests/ 
+
+9. If your supervisor allows direct merging into the `master` branch, do:
 
 	`git co master` (which switches to your local master branch)
 
@@ -37,10 +43,11 @@ How to Use Github for Processors
 
 	`git push origin master` (push the updated local master to remote master)
 
+
 General Best-practice Rules for Github
 ======================================
 
-* It is important to keep the remote master ("origin master") clean. That means, do not merge your branch back into master if it's not in a stable state. **Unit tests must always pass in the master branch!**
+* It is important to keep the remote master (`origin master`) clean. That means, do not merge your branch back into master if it's not in a stable state. **Unit tests must always pass in the master branch!**
 
 * It is important to create a separate branch for every major change (i.e., research idea) you make. Merge branches back into master as soon possible, but only when: (a) the idea was proven to work, and (b) see previous rule.
 
