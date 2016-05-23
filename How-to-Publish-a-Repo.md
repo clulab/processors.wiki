@@ -7,7 +7,7 @@ If you want to publish the changed version of a project locally, on your machine
 
 For public releases outside of our group, remote publishing is required. For remote publishing, please follow the instructions from this page: http://www.scala-sbt.org/release/docs/Using-Sonatype.html. These instructions work well, with a few observations:
 
-* You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/.
+* You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
 * Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
 * Follow the instructions in [the page above](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to: 
   * Create and publish PGP keys (if you don't have them already);
