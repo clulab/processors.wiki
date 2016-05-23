@@ -25,3 +25,8 @@ For public releases outside of our group, remote publishing is required. For rem
 
 ## Advance the version number of the project
 Advance the version number of the project, e.g., if you just released `5.8.1` the next version should be `5.8.2-SNAPSHOT`. Commit and push the new number.
+
+## Rules for CLULab administrators:
+* Please do not release a repository without Mihai's approval. 
+* Please do not create private repositories without Mihai's approval (we have a limited number of these).
+* Please do not change any permissions of the teams in the CLULab organization without Mihai's approval.
