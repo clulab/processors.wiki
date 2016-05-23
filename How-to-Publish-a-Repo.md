@@ -1,5 +1,3 @@
-### How to Publish a Repository
-
 ## Sonatype account
 First, make sure you have an account setup with Sonatype, which manages the publishing process. Read this for details: https://maven.apache.org/guides/mini/guide-central-repository-upload.html 
 
