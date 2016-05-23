@@ -9,10 +9,7 @@ For public releases outside of our group, remote publishing is required. For rem
 
 * You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
 * Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
-* Follow the instructions in [the page above](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to: 
-  * Create and publish PGP keys (if you don't have them already);
-  * Modify the `build.sbt` file. The `build.sbt` file in `processors` is already valid (you can use it as example for other projects!);
-  * Add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
+* Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
 ## Publish to the Sonatype server
 * Make sure the version numbers match the version you plan to release in `build.sbt`, `CHANGES`, `README`.
