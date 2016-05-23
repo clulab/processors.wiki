@@ -1,5 +1,18 @@
+## How to Publish Locally
+If you want to publish the changed version of a project locally, on your machine, use this command: `sbt publish-local`
+
+**Note**: This instructions below are for repository administrators only!
+
 ## Sonatype account
-First, make sure you have an account setup with Sonatype, which manages the publishing process. Read this for details: https://maven.apache.org/guides/mini/guide-central-repository-upload.html 
+
+For public releases outside of our group, remote publishing is required. For remote publishing, please follow the instructions from this page: http://www.scala-sbt.org/release/docs/Using-Sonatype.html. These instructions work well, with a few observations:
+
+* You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/.
+* Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+* Follow the instructions in [the page above](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to: 
+  * Create and publish PGP keys (if you don't have them already);
+  * Modify the `build.sbt` file. The `build.sbt` file in `processors` is already valid (you can use it as example for other projects!);
+  * Add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
 ## Publish to the Sonatype server
 * Make sure the version numbers match the version you plan to release in `build.sbt`, `CHANGES`, `README`.
@@ -11,7 +24,7 @@ First, make sure you have an account setup with Sonatype, which manages the publ
 * After login you should see a page with the available staging repositories that looks like this: ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
 * Scroll to the bottom of the page to find your staging repository (the name should start with `org.clulab`).
 * Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`. The `Release` button should now be active. Click it, and answer `Yes` to the question if the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories). This is it. The repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
+* (See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html)
 
 ## Advance the version number of the project
 Advance the version number of the project, e.g., if you just released `5.8.1` the next version should be `5.8.2-SNAPSHOT`. Commit and push the new number.
-
