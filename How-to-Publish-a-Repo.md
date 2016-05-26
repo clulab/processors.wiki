@@ -2,13 +2,12 @@
 If you want to publish the changed version of a project locally, on your machine, use this command: `sbt publish-local`
 
 
-*Note*: The following instructions are for repository administrators only!
+**Note**: The following instructions are for repository administrators only!
 
 ## Sonatype account
 
 For public releases outside of our group, remote publishing is required. For remote publishing, please follow the instructions from this page: http://www.scala-sbt.org/release/docs/Using-Sonatype.html. These instructions work well, with a few observations:
 
-* You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
 
 ### Step #1: Sign Up with Sonatype
 
@@ -20,7 +19,7 @@ Sonatype is the company that provides support and tools for Maven central. Cruci
 
 ### Step #2: Install the `sbt-pgp` plugin
 
-The plugin does a lot of the grunt work for us. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+The plugin does a lot of the grunt work for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
 
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
@@ -43,3 +42,6 @@ Advance the version number of the project, e.g., if you just released `5.8.1` th
 * Please do not release a repository without Mihai's approval. 
 * Please do not create private repositories without Mihai's approval (we have a limited number of these).
 * Please do not change any permissions of the teams in the CLULab organization without Mihai's approval.
+
+***********
+* You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
