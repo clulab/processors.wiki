@@ -22,7 +22,8 @@ Once you have a Sonatype account and it is linked to the CLU Lab repositories, S
 This plugin does the artifact signing work for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/
 
 Create a file to hold your Sonatype credentials: `~/.sbt/0.13/sonatype.sbt`
-Add credentials from the Sonatype account you created in Step 1:
+
+Add the credentials from the Sonatype account you created in Step 1:
 
 ```
 credentials += Credentials("Sonatype Nexus Repository Manager",
@@ -33,7 +34,11 @@ credentials += Credentials("Sonatype Nexus Repository Manager",
 
 ### Step #3: Create and Publish PGP keys
 
-All artifacts within a project which is released to Maven, must be signed. The Nexus Repository Manager will verify the signing signature against a public key server. If you have not already published a public key, you will need to create and publish one for use at Sonatype. 
+All artifacts, within a project which is released to Maven, must be signed. The Nexus Repository Manager will verify the signing signature against a public key server. If you have not already published a public key, you will need to create and publish one for use by Sonatype.
+
+You can do this using the either the SBT GPG plugin or the GnuPG program. Both programs seem about the same level of difficulty and are quite compatible: the SBT GPG plugin will look for and use your key rings at the same default location where GnuPG creates them, for example.
+
+Instructions for using the GPG plugin are here: http://www.scala-sbt.org/sbt-pgp/usage.html  and instructions for installing and using the GnuPGP program are here: http://central.sonatype.org/pages/working-with-pgp-signatures.html
 
 ## Publish to the Sonatype server
 * Make sure the version numbers match the version you plan to release in `build.sbt`, `CHANGES`, `README`.
