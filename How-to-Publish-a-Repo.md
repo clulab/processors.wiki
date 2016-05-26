@@ -13,7 +13,7 @@ For public releases outside of our group, remote publishing is required. For rem
 
 Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create a free account at Sonatype's JIRA issue management system: https://issues.sonatype.org/ 
 
-At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the CLU Lab repositories. https://issues.sonatype.org/browse/OSSRH
+At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the our repositories. https://issues.sonatype.org/browse/OSSRH
 
 Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager is used to manage the publishing lifecycle. https://oss.sonatype.org/
 
@@ -23,20 +23,23 @@ All artifacts within a project which is released to Maven, must be signed. The N
 
 ### Step #3: Install the `sbt-pgp` plugin
 
-This plugin uses for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+This plugin does the artifact signing work for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
 
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
 ## Publish to the Sonatype server
 * Make sure the version numbers match the version you plan to release in `build.sbt`, `CHANGES`, `README`.
 * `git tag` to create a tag with this version number.
-* Type `sbt publishSigned` in the project you plan to release to upload it as a "staging repository" to the Sonatype server.
+* Type `sbt publishSigned` in the project you plan to release to upload it to a "staging repository" on the Sonatype server.
 
-## Close/Release the project at Sonatype
+## Close then Release the project at Sonatype
 * Go to https://oss.sonatype.org/index.html#stagingRepositories and login with the account you created in the first step. 
 * After login you should see a page with the available staging repositories that looks like this: ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
 * Scroll to the bottom of the page to find your staging repository (the name should start with `org.clulab`).
-* Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`. The `Release` button should now be active. Click it, and answer `Yes` to the question if the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories). This is it. The repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
+* Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`.
+* The `Release` button should now be active. Click it, and answer `Yes` to the question if the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories). 
+* 
+This is it. The repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
 * (See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html)
 
 ## Advance the version number of the project
