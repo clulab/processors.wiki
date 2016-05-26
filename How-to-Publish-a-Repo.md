@@ -18,13 +18,13 @@ For external public releases, remote publishing to Maven Central via Sonatype is
 
 ### Step 2: Install the `sbt-pgp` plugin and set credentials
 
-* All artifacts, within a project which is released to Maven, must be signed. This plugin does the artifact signing work for us.
-Install it by creating a plugin file: `~/.sbt/0.13/plugins/gpg.sbt` containing this plugin specification:
+All artifacts, within a project which is released to Maven, must be signed. This plugin does the artifact signing work for us.
+* Install it by creating a plugin file: `~/.sbt/0.13/plugins/gpg.sbt` containing this plugin specification:
 `addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.0.0")`
 Additional installation information is available here: http://www.scala-sbt.org/sbt-pgp/
 
 * Next, create a file to hold your Sonatype credentials: `~/.sbt/0.13/plugins/sonatype.sbt`
-Add the credentials from the Sonatype account you created in Step 1 to the credentials file:
+Add your credentials, from the Sonatype account you created in Step 1, to the credentials file:
 
 ```
 credentials += Credentials("Sonatype Nexus Repository Manager",
