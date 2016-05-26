@@ -8,7 +8,17 @@ If you want to publish the changed version of a project locally, on your machine
 For public releases outside of our group, remote publishing is required. For remote publishing, please follow the instructions from this page: http://www.scala-sbt.org/release/docs/Using-Sonatype.html. These instructions work well, with a few observations:
 
 * You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
-* Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+
+* Step #1: Sign Up with Sonatype
+
+Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create two free accounts at the following URLs:
+
+    https://issues.sonatype.org/: Sonatype's JIRA issue management system. Specifically, the Community Support - Open Source Project Reposity Hosting (OSSRH) project is where we can file an issue to request help (such as connecting a new Sonatype account to the CLU Lab repositories). https://issues.sonatype.org/browse/OSSRH
+    https://oss.sonatype.org: This is Sonatype's online Nexus Repository Manager, 
+
+
+* Step #2 Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
 ## Publish to the Sonatype server
