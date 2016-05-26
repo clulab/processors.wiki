@@ -10,11 +10,11 @@ For external public releases, remote publishing to Maven Central via Sonatype is
 
 ### Step 1: Sign Up with Sonatype
 
-Sonatype is the company that provides support and tools for Maven Central. Crucially, they provide the access point for making projects available in the Maven Central Repository. To publish a project remotely, you need to create a free account on Sonatype's JIRA issue management system: https://issues.sonatype.org/ 
+* Sonatype is the company that provides support and tools for Maven Central. Crucially, they provide the access point for making projects available in the Maven Central Repository. To publish a project remotely, you need to create a free account on Sonatype's JIRA issue management system: https://issues.sonatype.org/ 
 
-At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the our repositories. https://issues.sonatype.org/browse/OSSRH
+* At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the our repositories. https://issues.sonatype.org/browse/OSSRH
 
-Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager will be used to manage the publishing lifecycle. https://oss.sonatype.org/
+* Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager will be used to manage the publishing lifecycle. https://oss.sonatype.org/
 
 ### Step 2: Install the `sbt-pgp` plugin and set credentials
 
@@ -35,13 +35,23 @@ credentials += Credentials("Sonatype Nexus Repository Manager",
 
 ### Step 3: Create and Publish PGP keys
 
-All artifacts, within a project which is released to Maven, must be signed. The Nexus Repository Manager will verify the signing signature against a public key server. If you have not already published a public key, you will need to create and publish one for use by Sonatype.
+All project artifacts must be signed before the project can be released. The Nexus Repository Manager will verify the signing signature against a public key server. If you have not already published a public key, you will need to create and publish one for use with Sonatype.
 
-You can do this using the either the SBT GPG plugin or the GnuPG program. Both programs seem about the same level of difficulty and are quite compatible: the SBT GPG plugin will look for and use your key rings at the same default location where GnuPG creates them, for example.
+* You can do this using the either the SBT GPG plugin or the GnuPG program. Both programs seem about the same level of difficulty and are quite compatible: the SBT GPG plugin will look for and use your key rings at the same default location where GnuPG creates them, for example.
 
-Instructions for using the GPG plugin are here: http://www.scala-sbt.org/sbt-pgp/usage.html  and instructions for installing and using the GnuPGP program are here: http://central.sonatype.org/pages/working-with-pgp-signatures.html and here: http://blog.sonatype.com/2010/01/how-to-generate-pgp-signatures-with-maven/
+* Instructions for using the GPG plugin are here: http://www.scala-sbt.org/sbt-pgp/usage.html  and instructions for installing and using the GnuPGP program are here: http://central.sonatype.org/pages/working-with-pgp-signatures.html and repeated here: http://blog.sonatype.com/2010/01/how-to-generate-pgp-signatures-with-maven/
 
-Note that the crucial steps are: (1) generate a key pair and (2) publish the public key to one or more public key servers. While public keys are synced among key servers, the syncing process may take awhile. Using the plugin or the GnuPG program, you can easily publish to several of the major key servers in rapid succession.
+* Note that the crucial steps are: (1) generate a key pair and (2) publish the public key to one or more public key servers. While public keys are synced among key servers, the syncing process may take awhile. Using the plugin or the GnuPG program, you can easily publish your generated public key to several of the major key servers in rapid succession. For example, using GnuPG:
+```
+$ gpg --list-keys
+/Users/joex/.gnupg/pubring.gpg
+--------------------------------
+pub   2048R/A6BAB25C 2016-05-25 [expires: 2018-05-25]
+uid                  Joe Example (CLU Lab UAZ) <joex@nowhere.com>
+$ gpg --keyserver hkp://pool.sks-keyservers.net --send-keys A6BAB25C
+$ gpg --keyserver hkp://keyserver.ubuntu.com --send-keys A6BAB25C
+$ gpg --keyserver hkp://pgp.mit.edu --send-keys A6BAB25C
+```
 
 ### Step 4: Publish to the Sonatype server
 * Make sure the version numbers match the version you plan to release in `build.sbt`, `CHANGES`, `README`.
@@ -55,9 +65,10 @@ This involves "closing" the project in the Sonatype staging repository, checking
 [[images/Nexus-staging.png]]
 * Scroll to the bottom of the page to find your staging repository (the name should start with `org.clulab`).
 * Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`.
-* Check that the close operation succeeded by clicking on the Activity tab in the bottom half of the screen and selecting your most recent (bottom-most) close operation. Any errors are marked with a red dot and error details are available by clicking on the failed close activity line. Since we used the SBT PGP plugin to publishSigned, the most common error here is likely to be that your public key signature was not yet found on a public key server. Here's an example of a close with errors (not one of ours, of course :wink:)
+* Check that the close operation succeeded by clicking on the `Activity` tab in the bottom half of the screen and selecting your most recent (bottom-most) close operation. Any errors are marked with a red dot and error details are available by clicking on the failed close activity line. Here's an example of a close with errors (not one of ours, of course :wink:)
 [[images/NexusRepoMgr.png]]
-* If the Close operation was successful, the `Release` button should now be active. Click it, and answer `Yes` to the question about whether the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories).
+* Since we used the SBT PGP plugin to automatically sign our artifacts (via the 'publishSigned' command), the most common error is likely to be that your public key signature was not yet found on a public key server.
+* If the close operation was successful, the `Release` button should now be active. Click it, and answer `Yes` to the question about whether the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories).
 * You are done: the repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
 * (See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html)
 
@@ -70,12 +81,3 @@ Advance the version number of the project, e.g., if you just released `5.8.1` th
 * Please do not release a repository without Mihai's approval. 
 * Please do not create private repositories without Mihai's approval (we have a limited number of these).
 * Please do not change any permissions of the teams in the CLULab organization without Mihai's approval.
-
-***********
-* You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
-
-* Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). 
-
-For remote publishing, please follow the instructions from this page: http://www.scala-sbt.org/release/docs/Using-Sonatype.html. These instructions work well, with a few observations:
-
- ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
