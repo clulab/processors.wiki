@@ -24,7 +24,7 @@ This plugin does the artifact signing work for us. Install it by following the s
 Create a file to hold your Sonatype credentials: `~/.sbt/0.13/sonatype.sbt`
 Add credentials from the Sonatype account you created in Step 1:
 
-  credentials += Credentials("Sonatype Nexus Repository Manager", "oss.sonatype.org", "<your-login>", "<your-password>")
+  ```credentials += Credentials("Sonatype Nexus Repository Manager", "oss.sonatype.org", "your-login", "your-password")```
 
 ### Step #3: Create and Publish PGP keys
 
