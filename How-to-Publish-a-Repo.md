@@ -2,28 +2,28 @@
 If you want to publish the changed version of a project locally, on your machine, use this command: `sbt publish-local`
 
 
-**Note**: The following instructions are for repository administrators only!
+## Publishing to Maven Central
 
-## Publishing to Maven Central (via Sonatype)
+**Note**: These instructions are for repository administrators only!
 
-For external public releases, remote publishing is required.
+For external public releases, remote publishing to Maven Central via Sonatype is required.
 
 ### Step 1: Sign Up with Sonatype
 
-Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create a free account at Sonatype's JIRA issue management system: https://issues.sonatype.org/ 
+Sonatype is the company that provides support and tools for Maven Central. Crucially, they provide the access point for making projects available in the Maven Central Repository. To publish a project remotely, you need to create a free account on Sonatype's JIRA issue management system: https://issues.sonatype.org/ 
 
 At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the our repositories. https://issues.sonatype.org/browse/OSSRH
 
-Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager is used to manage the publishing lifecycle. https://oss.sonatype.org/
+Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager will be used to manage the publishing lifecycle. https://oss.sonatype.org/
 
-### Step 2: Install the `sbt-pgp` plugin
+### Step 2: Install the `sbt-pgp` plugin and set credentials
 
-This plugin does the artifact signing work for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/
-
-Summary: create a plugin file: `~/.sbt/0.13/plugins/gpg.sbt` containing this plugin specification:
+* All artifacts, within a project which is released to Maven, must be signed. This plugin does the artifact signing work for us.
+Install it by creating a plugin file: `~/.sbt/0.13/plugins/gpg.sbt` containing this plugin specification:
 `addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.0.0")`
+Additional installation information is available here: http://www.scala-sbt.org/sbt-pgp/
 
-Next, create a file to hold your Sonatype credentials: `~/.sbt/0.13/plugins/sonatype.sbt`
+* Next, create a file to hold your Sonatype credentials: `~/.sbt/0.13/plugins/sonatype.sbt`
 Add the credentials from the Sonatype account you created in Step 1 to the credentials file:
 
 ```
@@ -60,6 +60,8 @@ This involves "closing" the project in the Sonatype staging repository, checking
 * If the Close operation was successful, the `Release` button should now be active. Click it, and answer `Yes` to the question about whether the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories).
 * You are done: the repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
 * (See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html)
+
+Additional information on the remote publishing process is available here: http://www.scala-sbt.org/release/docs/Using-Sonatype.html.
 
 ## Advance the version number of the project
 Advance the version number of the project, e.g., if you just released `5.8.1` the next version should be `5.8.2-SNAPSHOT`. Commit and push the new number.
