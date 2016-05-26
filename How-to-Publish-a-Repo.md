@@ -51,7 +51,8 @@ Note that the crucial steps are: (1) generate a key pair and (2) publish the pub
 ### Step 5: Manage the Release of the project using the Nexus Repository Manager
 This involves "closing" the project in the Sonatype staging repository, checking for errors, then "releasing" the project.
 * Go to https://oss.sonatype.org/index.html#stagingRepositories and login with the account you created in Step 1. 
-* After login you should see a page with the available staging repositories that looks like this: ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
+* After login you should see a page with the available staging repositories that looks like this:
+[[images/NexusRepoMgr.png]]
 * Scroll to the bottom of the page to find your staging repository (the name should start with `org.clulab`).
 * Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`.
 * Check that the close operation succeeded by clicking on the Activity tab in the bottom half of the screen and selecting your most recent (bottom-most) close operation. Any errors are marked with a red dot and error details are available by clicking on the failed close activity line. Since we used the SBT PGP plugin to publishSigned, the most common error here is likely to be that your public key signature was not yet found on a public key server.
@@ -73,3 +74,5 @@ Advance the version number of the project, e.g., if you just released `5.8.1` th
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). 
 
 For remote publishing, please follow the instructions from this page: http://www.scala-sbt.org/release/docs/Using-Sonatype.html. These instructions work well, with a few observations:
+
+ ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
