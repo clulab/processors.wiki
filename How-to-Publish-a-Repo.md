@@ -1,7 +1,8 @@
 ## How to Publish Locally
 If you want to publish the changed version of a project locally, on your machine, use this command: `sbt publish-local`
 
-**Note**: This instructions below are for repository administrators only!
+
+*Note*: The following instructions are for repository administrators only!
 
 ## Sonatype account
 
