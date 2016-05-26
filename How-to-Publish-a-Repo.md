@@ -11,9 +11,7 @@ For public releases outside of our group, remote publishing is required. For rem
 
 ### Step #1: Sign Up with Sonatype
 
-Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create a free account at Sonatype's JIRA issue management system:
-
-    https://issues.sonatype.org/ 
+Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create a free account at Sonatype's JIRA issue management system: https://issues.sonatype.org/ 
 
 At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the CLU Lab repositories.
 
