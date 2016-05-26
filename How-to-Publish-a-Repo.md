@@ -11,17 +11,17 @@ For public releases outside of our group, remote publishing is required. For rem
 
 ### Step #1: Sign Up with Sonatype
 
-Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create a free account at the following URL:
+Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create a free account at Sonatype's JIRA issue management system:
 
-    https://issues.sonatype.org/ Sonatype's JIRA issue management system.
+    https://issues.sonatype.org/ 
 
-Within this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the CLU Lab repositories.
+At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the CLU Lab repositories.
 
     https://issues.sonatype.org/browse/OSSRH
 
-Once you have a Sonatype account and it is linked to the CLU Lab repositories, the Nexus Repository Manager is used to manage the publishing lifecycle.
+Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager is used to manage the publishing lifecycle.
 
-    https://oss.sonatype.org/ Sonatype's online Nexus Repository Manager
+    https://oss.sonatype.org/
 
 
 ### Step #2: Install the `sbt-pgp` plugin
