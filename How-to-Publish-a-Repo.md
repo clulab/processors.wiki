@@ -52,10 +52,11 @@ Note that the crucial steps are: (1) generate a key pair and (2) publish the pub
 This involves "closing" the project in the Sonatype staging repository, checking for errors, then "releasing" the project.
 * Go to https://oss.sonatype.org/index.html#stagingRepositories and login with the account you created in Step 1. 
 * After login you should see a page with the available staging repositories that looks like this:
-[[images/NexusRepoMgr.png]]
+ ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
 * Scroll to the bottom of the page to find your staging repository (the name should start with `org.clulab`).
 * Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`.
-* Check that the close operation succeeded by clicking on the Activity tab in the bottom half of the screen and selecting your most recent (bottom-most) close operation. Any errors are marked with a red dot and error details are available by clicking on the failed close activity line. Since we used the SBT PGP plugin to publishSigned, the most common error here is likely to be that your public key signature was not yet found on a public key server.
+* Check that the close operation succeeded by clicking on the Activity tab in the bottom half of the screen and selecting your most recent (bottom-most) close operation. Any errors are marked with a red dot and error details are available by clicking on the failed close activity line. Since we used the SBT PGP plugin to publishSigned, the most common error here is likely to be that your public key signature was not yet found on a public key server. Here's an example of a close with errors (not one of ours, of course :wink:)
+[[images/NexusRepoMgr.png]]
 * If the Close operation was successful, the `Release` button should now be active. Click it, and answer `Yes` to the question about whether the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories).
 * You are done: the repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
 * (See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html)
