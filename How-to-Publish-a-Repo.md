@@ -17,10 +17,13 @@ At this JIRA site, the "Community Support - Open Source Project Reposity Hosting
 
 Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager is used to manage the publishing lifecycle. https://oss.sonatype.org/
 
+### Step #2: Create and Publish PGP keys
 
-### Step #2: Install the `sbt-pgp` plugin
+All artifacts within a project which is released to Maven, must be signed. The Nexus Repository Manager will verify the signing signature against a public key server. If you have not already published a public key, you will need to create and publish one for use at Sonatype. 
 
-The plugin does a lot of the grunt work for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+### Step #3: Install the `sbt-pgp` plugin
+
+This plugin uses for us. Install it by following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
 
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
