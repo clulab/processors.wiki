@@ -9,7 +9,7 @@ For public releases outside of our group, remote publishing is required. For rem
 
 * You first need to create a Sonatype account, steps 1 and 3 in this page: http://wickedsource.org/2013/09/23/releasing-your-project-to-maven-central-guide/. Step 2 is not needed if you release an existing project!
 
-* Step #1: Sign Up with Sonatype
+### Step #1: Sign Up with Sonatype
 
 Sonatype is the company that provides support and tools for Maven central. Crucially, they provide the access point for making projects available in the Maven Central Repository. You need to create two free accounts at the following URLs:
 
@@ -17,7 +17,7 @@ Sonatype is the company that provides support and tools for Maven central. Cruci
     https://oss.sonatype.org: This is Sonatype's online Nexus Repository Manager, 
 
 
-* Step #2 Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+### Step #2 Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
 
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
