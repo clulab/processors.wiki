@@ -39,21 +39,24 @@ All artifacts, within a project which is released to Maven, must be signed. The 
 
 You can do this using the either the SBT GPG plugin or the GnuPG program. Both programs seem about the same level of difficulty and are quite compatible: the SBT GPG plugin will look for and use your key rings at the same default location where GnuPG creates them, for example.
 
-Instructions for using the GPG plugin are here: http://www.scala-sbt.org/sbt-pgp/usage.html  and instructions for installing and using the GnuPGP program are here: http://central.sonatype.org/pages/working-with-pgp-signatures.html
+Instructions for using the GPG plugin are here: http://www.scala-sbt.org/sbt-pgp/usage.html  and instructions for installing and using the GnuPGP program are here: http://central.sonatype.org/pages/working-with-pgp-signatures.html and here: http://blog.sonatype.com/2010/01/how-to-generate-pgp-signatures-with-maven/
 
-## Publish to the Sonatype server
+Note that the crucial steps are: (1) generate a key pair and (2) publish the public key to one or more public key servers. While public keys are synced among key servers, the syncing process may take awhile. Using the plugin or the GnuPG program, you can easily publish to several of the major key servers in rapid succession.
+
+### Step 4: Publish to the Sonatype server
 * Make sure the version numbers match the version you plan to release in `build.sbt`, `CHANGES`, `README`.
 * `git tag` to create a tag with this version number.
-* Type `sbt publishSigned` in the project you plan to release to upload it to a "staging repository" on the Sonatype server.
+* Type `sbt publishSigned` in the project you plan to release to upload it to a "staging repository" on the Sonatype server. This step is where the SBT PGP plugin automatically creates the signature files necessary for remote publication on Maven Central.
 
-## Close then Release the project at Sonatype
-* Go to https://oss.sonatype.org/index.html#stagingRepositories and login with the account you created in the first step. 
+## Manage the Release of the project using the Nexus Repository Manager
+This involves "closing" the project in the Sonatype staging repository, checking for errors, then "releasing" the project.
+* Go to https://oss.sonatype.org/index.html#stagingRepositories and login with the account you created in Step 1. 
 * After login you should see a page with the available staging repositories that looks like this: ![Sonatype](http://surdeanu.info/mihai/sonatype.png)
 * Scroll to the bottom of the page to find your staging repository (the name should start with `org.clulab`).
 * Select the project. Then `Close` it (using the button in the top bar of the window). Wait a few seconds, then click `Refresh`.
-* The `Release` button should now be active. Click it, and answer `Yes` to the question if the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories). 
-* 
-This is it. The repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
+* Check that the close operation succeeded by clicking on the Activity tab in the bottom half of the screen and selecting your most recent (bottom-most) close operation. Any errors are marked with a red dot and error details are available by clicking on the failed close activity line. Since we used the SBT PGP plugin to publishSigned, the most common error here is likely to be that your public key signature was not yet found on a public key server.
+* If the Close operation was successful, the `Release` button should now be active. Click it, and answer `Yes` to the question about whether the repository should be dropped (this just means it will be removed from Sonatype's list of staging repositories).
+* You are done: the repository has now been pushed to Maven, and it should be publicly available in 3-4 hours.
 * (See this page for more details: http://central.sonatype.org/pages/releasing-the-deployment.html)
 
 ## Advance the version number of the project
