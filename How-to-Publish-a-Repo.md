@@ -17,7 +17,9 @@ Sonatype is the company that provides support and tools for Maven central. Cruci
     https://oss.sonatype.org: This is Sonatype's online Nexus Repository Manager, 
 
 
-### Step #2 Install the `sbt-pgp` plugin. The page is not very clear about it. We need it. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
+### Step #2: Install the `sbt-pgp` plugin
+
+The plugin does a lot of the grunt work for us. Install following the simple instructions here: http://www.scala-sbt.org/sbt-pgp/. 
 
 * Follow the instructions in the first section of [this page](http://www.scala-sbt.org/release/docs/Using-Sonatype.html) to create and publish PGP keys (if you don't have them already). Then add your Sonatype credentials (from the account you created previously) to a central place on your machine, e.g., `~/.sbt/0.13/sonatype.sbt`. 
 
