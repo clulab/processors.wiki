@@ -25,9 +25,9 @@ Currently, the process consists of:
 - pushing commits and tags to github
 
 please note that you need to set up a file with your sonatype credentials at
-$HOME/.sbt/(sbt-version)/sonatype.sbt
+`$HOME/.sbt/(sbt-version)/sonatype.sbt`
 
-if you have one at ~/.sbt/(sbt-version)/plugins/sonatype.sbt  you will have to move it (or copy it)
+if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to move it (or copy it)
 
 Everything else should remain the same as it is explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo)
 
