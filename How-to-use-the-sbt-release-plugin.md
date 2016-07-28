@@ -4,7 +4,7 @@ sonatype consists of a single command:
 
 `$ sbt release`
 
-Or, if you are in a hurry, you can skip the tests with
+If for any reason you need to skip the tests, it can be done with the following command:
 
 `$ sbt 'release skip-tests'`
 
