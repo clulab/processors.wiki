@@ -23,7 +23,7 @@ Next, you want to build a dataset. We need a BVFDataset [2] since we are using B
 ```
 val dataset = new BVFDataset[String, String]
 dataset += datum1
-dataset +1 datum2
+dataset += datum2
 ```
 
 Now that we have a dataset, lets make a clasifier and train it. We will use a PerceptronClassifier [3].
