@@ -1,14 +1,22 @@
-# Getting Started
-- create a dataset
-- train a classifier with the dataset
-- use the classifier to classify new data
+## Getting Started
+
+# these are the major steps you will want to do in your classification process:
+
+1) create a dataset
+2) train a classifier with the dataset
+3) use the classifier to classify new data
+
+#Details:
+1) Step 1: Create a Dataset
+
+Note: this is data pre processing stage. Take your existing data and convert it to the format that processors understands.
 
 A dataset is composed of datums. For example, let's say we want to classify spam and we have the following two documents:
 
 - doc1: "hello world"
 - doc2: "buy viagra"
 
-The first one is not span, the second one probably is. First, you need to create a Datum for each document.
+The first one is not spam, the second one probably is. First, you need to create a Datum for each document.
 We will use the BVFDatum [1] which we use for boolean features. You can create your datums like this:
 
 ```
@@ -151,4 +159,4 @@ In my data, my feature is only frequency of the word occurences. how do i scale 
 
 so i have only frequency. Can that be considered feature value more than 1?
 
-
+9. So, I have gradable adjectives picked from agiga. I need to do labelling against COBUILD corpus. In the example you have shown above, we manually do "SPam" ,"Viagra". How do i get code to do it?
