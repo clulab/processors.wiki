@@ -136,6 +136,8 @@ BVFDataset
 
 6. what if i want to use another classifier other than perceptron?
 
+6.5) why perceptron? why not svm or something ?
+
 7.next, you probably want to scale your features to be between -1 and 1 [4]:
 
 WHAT DO YOU mean by scaling? 
