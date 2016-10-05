@@ -165,3 +165,10 @@ def loadFrom[L, F](r:Reader):PerceptronClassifier[L, F] = {
 
 can i use the above line from this code:
 https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/PerceptronClassifier.scala#L21
+
+10. What is Counter in RVF data?
+val counter = new Counter[String]
+counter.setCount("feature1", 5.3)
+counter.setCount("feature2", 8.5)
+
+what if i have only one feature?
