@@ -127,7 +127,8 @@ Todo:
 
 3.what is datum
 
-4. what is bvf datum?
-5. what is ref datum
+4. what is bvf datum? what is the difference between RVF and Bvf DATUM?
 6. what if i want to use another classifier other than perceptron?
+
+
 
