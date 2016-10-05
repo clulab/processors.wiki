@@ -93,7 +93,7 @@ val scaleRanges = Datasets.svmScaleDataset(dataset, lower = -1, upper = 1)
 
 Note that the dataset was scaled in place, scaleRanges contains the scales of each feature, but you can probably ignore it.
 
-Then, use the dataset to train a classifier as in the previous email.
+Then, use the dataset to train a classifier as in the previous section.
 
 And last, use your classifier to classify some new stuff.
 
@@ -106,7 +106,7 @@ And last, use your classifier to classify some new stuff.
 
 [4] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datasets.scala#L60
 
-Toedit:
+#Example implementation of RVF:
 
 Here’s another “real world” example of using `RVFDatum` with a classifier: 
 https://github.com/clulab/reach-assembly/blob/master/src/main/scala/org/clulab/assembly/relations/classifier/AssemblyRelationClassifier.scala
