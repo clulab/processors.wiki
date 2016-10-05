@@ -129,6 +129,13 @@ Todo:
 
 4. what is bvf datum? what is the difference between RVF and Bvf DATUM?
 6. what if i want to use another classifier other than perceptron?
+7.
+next, you probably want to scale your features to be between -1 and 1 [4]:
+
+WHAT DO YOU mean by scaling? 
+is it like normalization?
+why -1? isnt it better between 0 to 1? or is it some quirk of RVF data?
+In my data, my feature is only frequency of the word occurences. how do i scale it?
 
 
 
