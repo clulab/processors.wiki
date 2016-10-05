@@ -98,3 +98,24 @@ And last, use your classifier to classify some new stuff.
 
 [4] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datasets.scala#L60
 
+Toedit:
+
+Here’s another “real world” example of using `RVFDatum` with a classifier: 
+https://github.com/clulab/reach-assembly/blob/master/src/main/scala/org/clulab/assembly/relations/classifier/AssemblyRelationClassifier.scala
+Building features:
+https://github.com/clulab/reach-assembly/blob/master/src/main/scala/org/clulab/assembly/relations/classifier/FeatureExtractor.scala
+ GitHub
+clulab/reach-assembly
+Contribute to reach-assembly development by creating an account on GitHub. 
+ 
+ This method is probably relevant to you, as it demonstrates how to instantiate different classifiers: https://github.com/clulab/reach-assembly/blob/master/src/main/scala/org/clulab/assembly/relations/classifier/AssemblyRelationClassifier.scala#L43-L57
+ GitHub
+clulab/reach-assembly
+Contribute to reach-assembly development by creating an account on GitHub. 
+ 
+ 
+I defined a convenience method with the following signature for generating a RVF-based representation: def `mkRVFDatum(e1: Mention, e2: Mention, label: String): RVFDatum[String, String] = {`
+
+In your case, you’ll probably be taking in a `processor.Document`, instead of an `odin.Mention`
+  
+so something like `def mkRVFDatum(doc: Document, label: String): RVFDatum[String, String] = {` maybe?  or perhaps text that you turn into a `Document`...
