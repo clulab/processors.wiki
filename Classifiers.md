@@ -128,7 +128,7 @@ In your case, you’ll probably be taking in a `processor.Document`, instead of 
   
 so something like `def mkRVFDatum(doc: Document, label: String): RVFDatum[String, String] = {` maybe?  or perhaps text that you turn into a `Document`...
 
-Todo:
+FAQ:
 
 1. what is span
 2. add span definition to wiki?
@@ -160,3 +160,8 @@ In my data, my feature is only frequency of the word occurences. how do i scale 
 so i have only frequency. Can that be considered feature value more than 1?
 
 9. So, I have gradable adjectives picked from agiga. I need to do labelling against COBUILD corpus. In the example you have shown above, we manually do "SPam" ,"Viagra". How do i get code to do it?
+
+def loadFrom[L, F](r:Reader):PerceptronClassifier[L, F] = {
+
+can i use the above line from this code:
+https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/PerceptronClassifier.scala#L21
