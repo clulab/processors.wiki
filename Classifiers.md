@@ -131,6 +131,9 @@ Todo:
 is it Binocular vision stuff? this is all google showed.
 http://ophthalmologytimes.modernmedicine.com/ophthalmologytimes/news/unsupervised-machine-learning-identifies-patterns-glaucoma-related-binocular?page=full
 
+4.5) what is bvfdataset? a collection of bvfdatum?
+BVFDataset
+
 6. what if i want to use another classifier other than perceptron?
 
 7.next, you probably want to scale your features to be between -1 and 1 [4]:
