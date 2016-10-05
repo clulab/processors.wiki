@@ -1,12 +1,12 @@
-## Getting Started
+# Getting Started
 
-# these are the major steps you will want to do in your classification process:
+## these are the major steps you will want to do in your classification process:
 
 1) create a dataset
 2) train a classifier with the dataset
 3) use the classifier to classify new data
 
-#Details:
+###Details:
 1) Step 1: Create a Dataset
 
 Note: this is data pre processing stage. Take your existing data and convert it to the format that processors understands.
