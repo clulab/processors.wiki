@@ -119,3 +119,15 @@ I defined a convenience method with the following signature for generating a RVF
 In your case, you’ll probably be taking in a `processor.Document`, instead of an `odin.Mention`
   
 so something like `def mkRVFDatum(doc: Document, label: String): RVFDatum[String, String] = {` maybe?  or perhaps text that you turn into a `Document`...
+
+Todo:
+
+1. what is span
+2. add span definition to wiki?
+
+3.what is datum
+
+4. what is bvf datum?
+5. what is ref datum
+6. what if i want to use another classifier other than perceptron?
+
