@@ -130,24 +130,27 @@ so something like `def mkRVFDatum(doc: Document, label: String): RVFDatum[String
 
 FAQ:
 
-1. what is span
-2. add span definition to wiki?
 
-3.what is datum
+Qn)what is datum
+
+Ans: A way of defining data.
 
 4. what is bvf datum? what is the difference between RVF and Bvf DATUM?
-is it Binocular vision stuff? this is all google showed.
-http://ophthalmologytimes.modernmedicine.com/ophthalmologytimes/news/unsupervised-machine-learning-identifies-patterns-glaucoma-related-binocular?page=full
+
+Ans: RVF stands for real value fields. BVF for Binary Value fields. Which means, that your feature vectors can take binary values or real values depending on the usage.
 
 4.5) what is bvfdataset? a collection of bvfdatum?
-BVFDataset
+Ans: any data set is a collection of the corresponding datum
 
 6. what if i want to use another classifier other than perceptron?
 
+Ans: Call the corresponding class.
+
 6.5) why perceptron? why not svm or something ?
 
-7.next, you probably want to scale your features to be between -1 and 1 [4]:
+Ans: start with perceptron. Its just mentioned as an example. If you can run the classification for other classifiers and get better F1 scores, go for it.
 
+7.next, you probably want to scale your features to be between -1 and 1 [4]:
 WHAT DO YOU mean by scaling? 
 is it like normalization?
 why -1? isnt it better between 0 to 1? or is it some quirk of RVF data?
