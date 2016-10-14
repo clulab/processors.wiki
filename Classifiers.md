@@ -1,8 +1,8 @@
 # Getting Started
 
-## A sample code can be found in [4].
 
-## these are the major steps you will want to do in your classification process:
+
+## These are the major steps you will want to do in your classification process:
 
 
 1) create a dataset
@@ -56,6 +56,7 @@ And hopefully the perceptron will predict that this new document is spam.
 
 There are more classifiers and other types of datums. Also, classifiers have hyperparameters in their constructors.
 
+## Note: a sample code for using a perceptron classifier can be found in [4].
 
 ## For RVF Data
 Then what you need to do is make a Counter [5] object and fill it with your features:
