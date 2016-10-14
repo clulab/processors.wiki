@@ -1,6 +1,9 @@
 # Getting Started
 
+## A sample code can be found in [4].
+
 ## these are the major steps you will want to do in your classification process:
+
 
 1) create a dataset
 2) train a classifier with the dataset
@@ -53,16 +56,9 @@ And hopefully the perceptron will predict that this new document is spam.
 
 There are more classifiers and other types of datums. Also, classifiers have hyperparameters in their constructors.
 
-References:
-
-[1] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datum.scala#L42
-
-[2] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Dataset.scala#L59
-
-[3] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/PerceptronClassifier.scala#L21
 
 ## For RVF Data
-Then what you need to do is make a Counter [1] object and fill it with your features:
+Then what you need to do is make a Counter [5] object and fill it with your features:
 
 ```
 val counter = new Counter[String]
@@ -71,13 +67,13 @@ counter.setCount("feature2", 8.5)
 ...
 ```
 
-then you build your RVFDatum [2] with your counter:
+then you build your RVFDatum [6] with your counter:
 
 ```
 val datum = new RVFDatum[String, String]("LABEL", counter)
 ```
 
-then you build your RVFDataset [3]:
+then you build your RVFDataset [7]:
 
 ```
 val dataset = new RVFDataset[String, String]
@@ -97,14 +93,6 @@ Then, use the dataset to train a classifier as in the previous section.
 
 And last, use your classifier to classify some new stuff.
 
-
-[1] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/struct/Counter.scala#L16
-
-[2] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datum.scala#L71
-
-[3] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Dataset.scala#L221
-
-[4] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datasets.scala#L60
 
 #Example implementation of RVF:
 
@@ -150,7 +138,7 @@ Ans: Call the corresponding class.
 
 Ans: start with perceptron. Its just mentioned as an example. If you can run the classification for other classifiers and get better F1 scores, go for it.
 
-7.next, you probably want to scale your features to be between -1 and 1 [4]:
+7.next, you probably want to scale your features to be between -1 and 1 [8]:
 WHAT DO YOU mean by scaling? 
 is it like normalization?
 why -1? isnt it better between 0 to 1? or is it some quirk of RVF data?
@@ -175,3 +163,23 @@ counter.setCount("feature1", 5.3)
 counter.setCount("feature2", 8.5)
 
 what if i have only one feature?
+
+
+References:
+
+[1] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datum.scala#L42
+
+[2] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Dataset.scala#L59
+
+[3] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/PerceptronClassifier.scala#L21
+
+[4] https://github.com/clulab/processors/blob/master/main/src/main/scala/org/clulab/learning/LearningExample.scala
+
+
+[5] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/struct/Counter.scala#L16
+
+[6] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datum.scala#L71
+
+[7] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Dataset.scala#L221
+
+[8] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datasets.scala#L60
