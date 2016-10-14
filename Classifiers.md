@@ -116,7 +116,7 @@ In your case, you’ll probably be taking in a `processor.Document`, instead of 
   
 so something like `def mkRVFDatum(doc: Document, label: String): RVFDatum[String, String] = {` maybe?  or perhaps text that you turn into a `Document`...
 
-FAQ:
+###FAQ:
 
 
 Qn)what is datum
@@ -164,8 +164,20 @@ counter.setCount("feature2", 8.5)
 
 what if i have only one feature?
 
+Qn) Am getting the below error. what does it mean?
 
-References:
+Error:
+/ar:/usr/local/idea-IC-162.2032.8/lib/idea_rt.jar agiga.mainParser
+Connected to the target VM, address: '127.0.0.1:57251', transport: 'socket'
+Exception in thread "main" java.lang.ExceptionInInitializerError
+    at agiga.mainParser.main(mainFile.scala)
+Caused by: java.lang.ArrayIndexOutOfBoundsException: 1
+    at org.clulab.learning.PerceptronClassifier.org$clulab$learning$PerceptronClassifier$$update(PerceptronClassifier.scala:137)
+
+Ans:You're only giving a single datum during training, so it has no notion of the other (negative) class (ex. "NONE"/"NOT GRADABLE").
+
+
+###References:
 
 [1] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datum.scala#L42
 
