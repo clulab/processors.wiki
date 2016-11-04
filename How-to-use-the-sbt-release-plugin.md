@@ -31,3 +31,5 @@ if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to
 
 Everything else should remain the same as it is explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo)
 
+Remember to properly [prepare the project for release] (https://github.com/clulab/processors/wiki/Pre-release-notes)
+
