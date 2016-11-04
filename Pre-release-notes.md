@@ -1,4 +1,4 @@
-Before making a release:
+Before making a project release:
 
 * Make sure all tests pass.
 * Ensure the CHANGES.md file is up-to-date.
