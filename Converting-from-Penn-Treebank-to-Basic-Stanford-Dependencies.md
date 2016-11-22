@@ -4,6 +4,8 @@ Two corpora, [GENIA](http://www.geniaproject.org/) and [Wall Street Journal](htt
 
     java -cp "*" -mx1g edu.stanford.nlp.trees.EnglishGrammaticalStructure -basic -keepPunct -conllx -treeFile treebank > treebank.conllx
 
+**Note: CoreNLP 3.5.2 and above use Universal Dependencies, so use version 3.5.1.**
+
 The GENIA corpus can be found in Penn Treebank format [here](http://nlp.stanford.edu/~mcclosky/biomedical.html). The `[train|dev|test|future_use].trees` files can be easily converted using the above command. For our copy of the Wall Street Journal, the treebank files are separated into batches in a directory called `wsj` (**note**: use the **combined** format of these files).  Moving/copying this directory into the Stanford parser root directory, the following bash script will convert all batches into a separate directory called `wsj-conllx` (note that this can take over a half hour to finish):
 
 ```
