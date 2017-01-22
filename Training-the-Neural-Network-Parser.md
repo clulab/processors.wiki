@@ -77,32 +77,117 @@ The results of training on these models are as follows:
     Recall: 0.8612269902855976
     F1: 0.8612269902855976
     ```
+
 * Train on WSJ with gigaword embeddings, test on:
-    * WSJ test file
+    * WSJ test file 
+    ```
+    tp: 6585, fp: 47683, tn: 0, fn: 47683
+    Precision: 0.12134222746369869
+    Recall: 0.12134222746369869
+    F1: 0.12134222746369869
+    ```
     * GENIA test file
+    ```
+    tp: 4040, fp: 30239, tn: 0, fn: 30239
+    Precision: 0.11785641354765308
+    Recall: 0.11785641354765308
+    F1: 0.11785641354765308
+    ```
 
 * Train on GENIA with PMC embeddings, test on:
     * WSJ test file
+    ```
+    tp: 10042, fp: 44226, tn: 0, fn: 44226
+    Precision: 0.18504459349893124
+    Recall: 0.18504459349893124
+    F1: 0.18504459349893124
+    ```
     * GENIA test file
+    ```
+    tp: 6323, fp: 27956, tn: 0, fn: 27956
+    Precision: 0.18445695615391347
+    Recall: 0.18445695615391347
+    F1: 0.18445695615391347
+    ```
 
 * Train on WSJ+GENIA*1 with gigaword+PMC embeddings
     * Test on WSJ
+    ```
+    tp: 8410, fp: 45858, tn: 0, fn: 45858
+    Precision: 0.15497162231886194
+    Recall: 0.15497162231886194
+    F1: 0.15497162231886194
+    ```
     * Test on GENIA
+    ```
+    tp: 5346, fp: 28933, tn: 0, fn: 28933
+    Precision: 0.1559555412935033
+    Recall: 0.1559555412935033
+    F1: 0.1559555412935033
+    ```
 
 * Train on WSJ+GENIA*2 with gigaword+PMC embeddings
     * Test on WSJ
+    ```
+    tp: 9496, fp: 44772, tn: 0, fn: 44772
+    Precision: 0.17498341564089334
+    Recall: 0.17498341564089334
+    F1: 0.17498341564089334
+    ```
     * Test on GENIA
+    ```
+    tp: 5978, fp: 28301, tn: 0, fn: 28301
+    Precision: 0.17439248519501735
+    Recall: 0.17439248519501735
+    F1: 0.17439248519501735
+    ```
 
 * Train on WSJ+GENIA*3 with gigaword+PMC embeddings
     * Test on WSJ
+    ```
+    tp: 9004, fp: 45264, tn: 0, fn: 45264
+    Precision: 0.1659172993292548
+    Recall: 0.1659172993292548
+    F1: 0.1659172993292548
+    ```
     * Test on GENIA
+    ```
+    tp: 5790, fp: 28489, tn: 0, fn: 28489
+    Precision: 0.16890807783190875
+    Recall: 0.16890807783190875
+    F1: 0.16890807783190875
+    ```
 
 * Train on WSJ+GENIA*4 with gigaword+PMC embeddings
     * Test on WSJ
+    ```
+    tp: 9448, fp: 44820, tn: 0, fn: 44820
+    Precision: 0.17409891648853837
+    Recall: 0.17409891648853837
+    F1: 0.17409891648853837
+    ```
     * Test on GENIA
+    ```
+    tp: 5794, fp: 28485, tn: 0, fn: 28485
+    Precision: 0.16902476735027278
+    Recall: 0.16902476735027278
+    F1: 0.16902476735027278
+    ```
 
 * Train on WSJ+GENIA*5 with gigaword+PMC embeddings
     * Test on WSJ
+    ```
+    tp: 9912, fp: 44356, tn: 0, fn: 44356
+    Precision: 0.18264907496130317
+    Recall: 0.18264907496130317
+    F1: 0.18264907496130317
+    ```
     * Test on GENIA
+    ```
+    tp: 5992, fp: 28287, tn: 0, fn: 28287
+    Precision: 0.1748008985092914
+    Recall: 0.1748008985092914
+    F1: 0.1748008985092914
+    ```
 
-`FastNLPProcessor` has already been noted as having even better results that `CoreNLPProcessor` and has a faster runtime, so this was an improvement that required little changed to the existing code in REACH. Whether or not the neural network parser models will be viable is to be determined.
+`FastNLPProcessor` has already been noted as having even better results that `CoreNLPProcessor` and has a faster runtime, so this was an improvement that required little changed to the existing code in REACH. Strangely, the neural network models have very poor performance. Whether this is an implementation error or a true reflection of their performance is being looked into.
