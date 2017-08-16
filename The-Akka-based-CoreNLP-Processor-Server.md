@@ -30,7 +30,7 @@ The implementation of the Processor Server is located in the `org.clulab.process
 
 ## Usage
 
-The `ProcessorCoreServer` in the Processor project is accessed through the Reach `org.clulab.reach.coserver.ProcessorCoreClient` class. The use of the client class is similar to the use of a class implementing the `Processor` trait, as the client implements almost the same interface. The noteable exception is that  client class calls return a new document (i.e., there are no side-effecting calls). As all configuration is confined to the server package, the client has no constructor arguments and may be instantiated as follows:
+The `ProcessorCoreServer` in the Processor project is accessed through the Reach `org.clulab.reach.coserver.ProcessorCoreClient` class. The use of the client class is similar to the use of a class implementing the `Processor` trait, as the client implements almost the same interface. The noteable exception is that  methods of the client class return a new document (i.e., there are no side-effecting calls). As all configuration is confined to the server package, the client has no constructor arguments and may be instantiated and called as follows:
 
 ```
 import org.clulab.reach.coserver.ProcessorCoreClient
@@ -41,5 +41,5 @@ val text = "Children like smaller documents with smaller sentences."
 val doc1 = client.mkDocument(text)           // default is to keep text
 val doc2 = client.tagPartsOfSpeech(doc1)
 val doc = client.lemmatize(doc2)
-val sentences = doc.sentences
+val sentences = doc.sentences               // retrieve the sentences
 ```
