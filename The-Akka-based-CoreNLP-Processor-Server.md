@@ -26,7 +26,20 @@ Akka settings are grouped under `ProcessorCoreServer.akka`. Currently, only the 
 
 ## Implementation
 
-The `ProcessorCoreServer` object instantiates a companion class with the previously described configuration. The instantiated `ProcessorCoreServer` class creates the configuration-specified processor and the router which controls a pool of actors. Each actor (of type `ProcessorActor`) is constructed with a pointer to the previously instantiated processor, which it calls to implement the API. Because Akka is designed for asynchronous exchange of immutable messages, the `ProcessorActor` mimics closely, but does not implement, the `Processor` trait.
+The implementation of the Processor Server is located in the `org.clulab.processors.coserver` package. The `ProcessorCoreServer` object instantiates a companion class with the previously described configuration. The instantiated `ProcessorCoreServer` class creates the configuration-specified processor and the router which controls a pool of actors. Each actor (of type `ProcessorActor`) is constructed with a pointer to the previously instantiated processor, which it calls to implement the API. Because Akka is specifically designed for asynchronous exchange of immutable messages, the `ProcessorActor` mimics closely, but does not implement, the `Processor` trait; which relies on synchronous calls, sometimes with mutated arguments.
 
 ## Usage
 
+The `ProcessorCoreServer` in the Processor project is accessed through the Reach `org.clulab.reach.coserver.ProcessorCoreClient` class. The use of the client class is similar to the use of a class implementing the `Processor` trait, as the client implements almost the same interface. The noteable exception is that  client class calls return a new document (i.e., there are no side-effecting calls). As all configuration is confined to the server package, the client has no constructor arguments and may be instantiated as follows:
+
+```
+import org.clulab.reach.coserver.ProcessorCoreClient
+...
+val client = new ProcessorCoreClient         // default processor is BioNLP processor
+...
+val text = "Children like smaller documents with smaller sentences."
+val doc1 = client.mkDocument(text)           // default is to keep text
+val doc2 = client.tagPartsOfSpeech(doc1)
+val doc = client.lemmatize(doc2)
+val sentences = doc.sentences
+```
