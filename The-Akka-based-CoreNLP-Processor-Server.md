@@ -21,3 +21,12 @@ Selection of the processor and settings for the chosen processor are configured 
 * `withCRFNER` - whether to use the CRF for NER. **`true`** or `false`
 * `withDiscourse` - whether to compute and save a discourse tree. **`"NO_DISCOURSE"`**, `"WITH_DISCOURSE"`, or `"JUST_EDUS"`
 * `withRuleNER` - whether to use rule-based NER. **`true`** or `false`
+
+Akka settings are grouped under `ProcessorCoreServer.akka`. Currently, only the Actor pool type and size are specified (a `round-robin-pool` with 4 instances).
+
+## Implementation
+
+The `ProcessorCoreServer` object instantiates a companion class with the previously described configuration. The instantiated `ProcessorCoreServer` class creates the configuration-specified processor and the router which controls a pool of actors. Each actor (of type `ProcessorActor`) is constructed with a pointer to the previously instantiated processor, which it calls to implement the API. Because Akka is designed for asynchronous exchange of immutable messages, the `ProcessorActor` mimics closely, but does not implement, the `Processor` trait.
+
+## Usage
+
