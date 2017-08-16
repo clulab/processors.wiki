@@ -16,8 +16,8 @@ Selection of the processor and settings for the chosen processor are configured 
 * `removeFigTabReferences` - whether to remove figure table references before processing. **`true`** or `false`
 * `removeBibReferences` - whether to remove bibliographic references before processing. **`true`** or `false`
 * `useMalt` - whether to use the MALT parser. `true` or **`false`**
-* `withChunks` - **`true`** or `false`
-* `withContext` - **`true`** or `false`
-* `withCRFNER` - **`true`** or `false`
-* `withDiscourse` - whether to compute and save the dicourse tree. **`"NO_DISCOURSE"`**, `"WITH_DISCOURSE"`, or `"JUST_EDUS"`
-* `withRuleNER` - **`true`** or `false`
+* `withChunks` - whether to compute and save chunk information. **`true`** or `false`
+* `withContext` - whether to compute and save context information. **`true`** or `false`
+* `withCRFNER` - whether to use the CRF for NER. **`true`** or `false`
+* `withDiscourse` - whether to compute and save a discourse tree. **`"NO_DISCOURSE"`**, `"WITH_DISCOURSE"`, or `"JUST_EDUS"`
+* `withRuleNER` - whether to use rule-based NER. **`true`** or `false`
