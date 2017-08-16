@@ -35,11 +35,11 @@ The `ProcessorCoreServer` in the Processor project is accessed through the Reach
 ```
 import org.clulab.reach.coserver.ProcessorCoreClient
 ...
-val client = new ProcessorCoreClient         // default processor is BioNLP processor
+val client = new ProcessorCoreClient       // default processor is BioNLP processor
 ...
 val text = "Children like smaller documents with smaller sentences."
-val doc1 = client.mkDocument(text)           // default is to keep text
+val doc1 = client.mkDocument(text)         // default is to keep text
 val doc2 = client.tagPartsOfSpeech(doc1)
 val doc = client.lemmatize(doc2)
-val sentences = doc.sentences               // retrieve the sentences from the final document
+val sentences = doc.sentences             // retrieve the sentences from the final document
 ```
