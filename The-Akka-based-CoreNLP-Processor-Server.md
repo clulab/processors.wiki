@@ -8,7 +8,7 @@ The `corenlp` sub-project now includes an Akka-based server which provides acces
 
 ## Configuration
 
-Selection of the processor and settings for the chosen processor are configured in the `reference.conf` file found in the `corenlp/src/main/resources/directory`. All settings for the server, including the Akka settings, are grouped under the label `ProcessorCoreServer`. Settings specific to the choice of processor are grouped under `ProcessorCoreServer.server.processor` and include the following (bold indicates default setting):
+Selection of the processor and settings for the chosen processor are configured in the `reference.conf` file found in the `corenlp/src/main/resources/` directory. All settings for the server, including the Akka settings, are grouped under the label `ProcessorCoreServer`. Settings specific to the choice of processor are grouped under `ProcessorCoreServer.server.processor` and include the following (bold indicates default setting):
 
 * `type` - which processor the server should use. One of: **`bio`**, `core`, `fast`, `fastbio`, or `shallow`.
 * `internStrings` - whether to intern strings or not. `true` or **`false`**
