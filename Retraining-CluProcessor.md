@@ -46,6 +46,8 @@ group	NN
 
 ```
 
+The features for the POS tagger are implemented in this file: `main/src/main/scala/org/clulab/processors/clu/sequences/PartOfSpeechTagger.scala`, in the method `featureExtractor()`. Most of these features are language independent. The only exception is `FeatureExtractor.lemma()`, which currently relies on the English lemmatizer in `CluProcessor`.
+
 ## Retraining the maltparser models
 
 First, download then maltparser from here: http://www.maltparser.org/download.html
