@@ -4,7 +4,45 @@
 
 ## Retraining the part-of-speech (POS) tagger
 
-TODO
+Use the following command line to retrain the POS tagger:
+
+`sbt 'run-main org.clulab.processors.clu.sequences.PartOfSpeechTagger -train <YOUR_TRAIN_FILE> -model <FILE_WHERE_YOU_WANT_TO_SAVE_YOUR_MODEL> -test <YOUR_TEST_FILE>'`
+
+```
+Pierre	NNP
+Vinken	NNP
+,	,
+61	CD
+years	NNS
+old	JJ
+,	,
+will	MD
+join	VB
+the	DT
+board	NN
+as	IN
+a	DT
+nonexecutive	JJ
+director	NN
+Nov.	NNP
+29	CD
+.	.
+
+Mr.	NNP
+Vinken	NNP
+is	VBZ
+chairman	NN
+of	IN
+Elsevier	NNP
+N.V.	NNP
+,	,
+the	DT
+Dutch	NNP
+publishing	VBG
+group	NN
+.	.
+
+```
 
 ## Retraining the maltparser models
 
