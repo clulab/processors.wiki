@@ -53,9 +53,14 @@ The features for the POS tagger are implemented in this file: `main/src/main/sca
 First, download then maltparser from here: http://www.maltparser.org/download.html
 
 We are currently using version `1.9.0`. If you change the version number, please copy again the corresponding `appdata/` directory from the malt distribution to this location in `processors`: `modelsmain/src/main/resources/appdata/`. 
+
 When copying over a new `appdata/` directory from a newer malt version, make sure to replace `@version@` with the actual version number (e.g., `1.9.0`). These two files must be edited for the `@version@` change: `appdata/options.xml` and `appdata/release.properties`.
 
-Use the following commands to train the forward, i.e., left-to-right model:
+The parser in our `CluProcessor` consists of an ensemble of three malt models: arc-eager traversing the text left-to-right, arc-standard traversing the text left-to-right, and arc-standard traversing the text right-to-left. Below are instructions how to train all these models:
+
+### Training the arc-eager, left-to-right model
+
+Use the following commands to train the arc-eager forward, i.e., left-to-right model:
 
 `mkdir -p output`
 
@@ -64,3 +69,24 @@ Use the following commands to train the forward, i.e., left-to-right model:
 where:
 * The combined train file is available on our servers at: `corpora/processors/deps/combined/wsjtrain-wsjdev-geniatrain-geniadev.conllx`
 * The `NivreEager.xml` is the one located under `appdata/features/liblinear/conllx/NivreEager.xml`
+
+### Training the arc-standard, left-to-right model
+
+Use the following commands to train the arc-standard left-to-right model:
+
+`mkdir -p output`
+
+`java -jar maltparser-1.9.0/maltparser-1.9.0.jar -w output -c en-forward-nivrestandard -i <COMBINED TRAIN FILE FROM WSJ AND GENIA> -a nivrestandard -m learn -l liblinear -llo -s_4_-c_0.1 -d POSTAG -s Input[0] -T 1000 -F NivreStandard.xml
+
+### Training the arc-standard, right-to-left model
+
+Use the following commands to train the arc-standard right-to-left model:
+
+`mkdir -p output`
+
+`java -jar code/maltparser-1.9.0/maltparser-1.9.0.jar -w output -c en-backward-nivrestandard -i <REVERSED TRAIN FILE> -a nivrestandard -m learn -l liblinear -llo -s_4_-c_0.1 -d POSTAG -s Input[0] -T 1000 -F NivreStandard.xml`
+
+where:
+* The reversed train file (i.e., the file with sentences written right-to-left) is available on our servers at: `corpora/processors/deps/combined/wsjtrain-wsjdev-geniatrain-geniadev.conllx.righttoleft`. For other languages or domains, you can generate such a reversed datasets from a file in the CoNLL-X format using the `org.clulab.processors.clu.syntax.ReverseTreebank` class. 
+
+
