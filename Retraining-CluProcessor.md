@@ -48,6 +48,8 @@ group	NN
 
 The features for the POS tagger are implemented in this file: `main/src/main/scala/org/clulab/processors/clu/sequences/PartOfSpeechTagger.scala`, in the method `featureExtractor()`. Most of these features are language independent. The only exception is `FeatureExtractor.lemma()`, which currently relies on the English lemmatizer in `CluProcessor`.
 
+Once you have a POS model you are happy with, you can copy it in this directory: `modelsmain/src/main/resources/org/clulab/processors/clu/`. Then adjust the config file for `CluProcessor` to point to the new model file. Here is an example of a valid config file for `CluProcessor`: `main/src/main/resources/cluprocessoropen.conf`.
+
 ## Retraining the maltparser models
 
 First, download then maltparser from here: http://www.maltparser.org/download.html
@@ -94,3 +96,5 @@ where:
 It is recommended that you test the accuracy of the models you train. We offer a class that does this with a single command line:
 
 `sbt 'run-main org.clulab.processors.clulab.syntax.EvaluateMalt <MODEL FILE NAME> <TESTING TREEBANK IN CONLL-X FORMAT>`
+
+Once you have parser models you are happy with, you can copy them in this directory: `modelsmain/src/main/resources/org/clulab/processors/clu/`. Then adjust the config file for `CluProcessor` to point to the new model files. Here is an example of a valid config file for `CluProcessor`: `main/src/main/resources/cluprocessoropen.conf`.
