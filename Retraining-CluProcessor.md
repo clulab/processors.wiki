@@ -52,7 +52,8 @@ The features for the POS tagger are implemented in this file: `main/src/main/sca
 
 First, download then maltparser from here: http://www.maltparser.org/download.html
 
-We are currently using version `1.9.0`. If you change the version number, please copy again the corresponding `appdata/` directory from the malt distribution to this location in `processors`: `modelsmain/src/main/resources/appdata/`. When copying over a new `appdata/` directory from a newer malt version, make sure to replace `@version@` with the actual version number (e.g., `1.9.0`). This impacts the files `appdata/options.xml` and `appdata/release.properties`.
+We are currently using version `1.9.0`. If you change the version number, please copy again the corresponding `appdata/` directory from the malt distribution to this location in `processors`: `modelsmain/src/main/resources/appdata/`. 
+When copying over a new `appdata/` directory from a newer malt version, make sure to replace `@version@` with the actual version number (e.g., `1.9.0`). These two files must be edited for the `@version@` change: `appdata/options.xml` and `appdata/release.properties`.
 
 Use the following commands to train the forward, i.e., left-to-right model:
 
