@@ -89,4 +89,8 @@ Use the following commands to train the arc-standard right-to-left model:
 where:
 * The reversed train file (i.e., the file with sentences written right-to-left) is available on our servers at: `corpora/processors/deps/combined/wsjtrain-wsjdev-geniatrain-geniadev.conllx.righttoleft`. For other languages or domains, you can generate such a reversed datasets from a file in the CoNLL-X format using the `org.clulab.processors.clu.syntax.ReverseTreebank` class. 
 
+### Testing a malt model
 
+It is recommended that you test the accuracy of the models you train. We offer a class that does this with a single command line:
+
+`sbt 'run-main org.clulab.processors.clulab.syntax.EvaluateMalt <MODEL FILE NAME> <TESTING TREEBANK IN CONLL-X FORMAT>`
