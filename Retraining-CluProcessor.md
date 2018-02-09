@@ -78,7 +78,7 @@ Use the following commands to train the arc-standard left-to-right model:
 
 `mkdir -p output`
 
-`java -jar maltparser-1.9.0/maltparser-1.9.0.jar -w output -c en-forward-nivrestandard -i <COMBINED TRAIN FILE FROM WSJ AND GENIA> -a nivrestandard -m learn -l liblinear -llo -s_4_-c_0.1 -d POSTAG -s Input[0] -T 1000 -F NivreStandard.xml
+`java -jar maltparser-1.9.0/maltparser-1.9.0.jar -w output -c en-forward-nivrestandard -i <COMBINED TRAIN FILE FROM WSJ AND GENIA> -a nivrestandard -m learn -l liblinear -llo -s_4_-c_0.1 -d POSTAG -s Input[0] -T 1000 -F NivreStandard.xml`
 
 ### Training the arc-standard, right-to-left model
 
