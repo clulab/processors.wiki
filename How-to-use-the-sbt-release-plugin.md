@@ -1,17 +1,10 @@
 # Installation
 
-Please follow the first three steps explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo) to create a Sonatype account, and to set up and publish GPG keys.
-
-Please note that you need to set up a file with your sonatype credentials at
-`$HOME/.sbt/(sbt-version)/sonatype.sbt`
-
-if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to move/copy it to the location above.
-
-Also, 
-
-Remember to properly [prepare the project for release] (https://github.com/clulab/processors/wiki/Pre-release-notes)
+Please follow the first three steps explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo) to create a Sonatype account, and to set up and publish GPG keys. Correction to the above steps: the file with your Sonatype credentials must be located here: `$HOME/.sbt/(sbt-version)/sonatype.sbt`, *not* at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`; just move it to the correct location.
 
 # Usage 
+
+Remember to properly [prepare the project for release] (https://github.com/clulab/processors/wiki/Pre-release-notes)
 
 The processors project uses the `sbt-release` plugin to automate
 the release process. Using this plugin, releasing a jar into
