@@ -6,10 +6,7 @@ If you want to publish the changed version of a project locally, on your machine
 
 **Note**: These instructions are for repository administrators only!
 
-**Note**: These instructions are obsolete, now that we use the `sbt release` plugin. Please see this page for the current protocol: [How to use the sbt release plugin](https://github.com/clulab/processors/wiki/How-to-use-the-sbt-release-plugin).
-
-
-For external public releases, remote publishing to Maven Central via Sonatype is required.
+**Note**: All steps following step 4 (including) are obsolete, now that we use the `sbt release` plugin. Please see this page for the current protocol: [How to use the sbt release plugin](https://github.com/clulab/processors/wiki/How-to-use-the-sbt-release-plugin).
 
 ### Step 1: Sign Up with Sonatype
 
