@@ -1,3 +1,16 @@
+# Installation
+
+Please follow the first three steps explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo) to create a Sonatype account, and to set up and publish GPG keys.
+
+Please note that you need to set up a file with your sonatype credentials at
+`$HOME/.sbt/(sbt-version)/sonatype.sbt`
+
+if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to move/copy it to the location above.
+
+Also, 
+
+Remember to properly [prepare the project for release] (https://github.com/clulab/processors/wiki/Pre-release-notes)
+
 # Usage 
 
 The processors project uses the `sbt-release` plugin to automate
@@ -26,14 +39,8 @@ Currently, the process consists of:
 - releasing in sonatype (we no longer have to do it through the web :)
 - pushing commits and tags to github
 
-# Installation 
+# Rules for CLULab administrators
 
-Please note that you need to set up a file with your sonatype credentials at
-`$HOME/.sbt/(sbt-version)/sonatype.sbt`
-
-if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to move/copy it to the location above.
-
-Also, please follow the first three steps explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo) to set up and publish GPG keys.
-
-Remember to properly [prepare the project for release] (https://github.com/clulab/processors/wiki/Pre-release-notes)
-
+* Please do not release a repository without Mihai's approval. 
+* Please do not create private repositories without Mihai's approval (we have a limited number of these).
+* Please do not change any permissions of the teams in the CLULab organization without Mihai's approval.
