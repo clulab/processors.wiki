@@ -1,3 +1,5 @@
+# Usage 
+
 The processors project uses the `sbt-release` plugin to automate
 the release process. Using this plugin, releasing a jar into
 sonatype consists of a single command:
@@ -24,12 +26,14 @@ Currently, the process consists of:
 - releasing in sonatype (we no longer have to do it through the web :)
 - pushing commits and tags to github
 
-please note that you need to set up a file with your sonatype credentials at
+# Installation 
+
+Please note that you need to set up a file with your sonatype credentials at
 `$HOME/.sbt/(sbt-version)/sonatype.sbt`
 
-if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to move/copy it.
+if you have one at `~/.sbt/(sbt-version)/plugins/sonatype.sbt`  you will have to move/copy it to the location above.
 
-Everything else should remain the same as it is explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo)
+Also, please follow the first three steps explained [here](https://github.com/clulab/processors/wiki/How-to-Publish-a-Repo) to set up and publish GPG keys.
 
 Remember to properly [prepare the project for release] (https://github.com/clulab/processors/wiki/Pre-release-notes)
 
