@@ -26,6 +26,9 @@
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON`
 
+`make -j 4`
+(this doesn't work yet. looking into it)
+
 ## On Linux
 
 TODO
