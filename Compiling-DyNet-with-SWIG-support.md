@@ -19,6 +19,7 @@
 
 ### Compile the C++ DyNet with SWIG support:
 
+TODO Mihai
 
 ## On Linux
 
