@@ -14,6 +14,8 @@
 
 `brew install swig`
 
+`brew install sbt@1`
+
 ### Clone DyNet:
 `git clone https://github.com/clab/dynet.git`
 
