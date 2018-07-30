@@ -26,8 +26,11 @@
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON`
 
+Make sure that the current directory (`build/`) contains a `Makefile` now.
+
 `make -j 4`
-(this doesn't work yet. looking into it)
+
+Change `4` in the command above to the number of cores on your machine. The 13'' MacBook Pro, for example, has 2 cores.
 
 ## On Linux
 
