@@ -18,8 +18,13 @@
 `git clone https://github.com/clab/dynet.git`
 
 ### Compile the C++ DyNet with SWIG support:
+`cd dynet/`
 
-TODO Mihai
+`mkdir build`
+
+`cd build/`
+
+`cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON`
 
 ## On Linux
 
