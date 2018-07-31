@@ -34,6 +34,8 @@ Make sure that the current directory (`build/`) contains a `Makefile` now.
 
 Change `4` in the command above to the number of cores on your machine. The 13'' MacBook Pro, for example, has 2 cores.
 
+If the above command fails, take a look at [this issue](https://github.com/clab/dynet/issues/1416). It is likely that the fix suggested (adding `javaOptions` to `build.sbt`) will resolve this failure.
+
 ## On Linux
 
 TODO
