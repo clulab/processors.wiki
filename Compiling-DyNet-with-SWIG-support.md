@@ -56,28 +56,88 @@ iter = 29, loss = 1.15463195E-14
 
 ## On Linux (Ubuntu)
 
-### Required tools
+### Tools
 
-You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, the possible missing pieces are "essential build tools," `hg` (mercurial), `cmake`, `git`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
+You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, possible missing pieces include "essential build tools," `hg` (mercurial), `git`, `cmake`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
 
-* "Essential build tools" are unnamed utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
-```sudo apt-get install build-essential```
+* "Essential build tools" are miscellaneous utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
+`sudo apt-get install build-essential`
 * `hg` (mercurial) is used only to fetch the source code to the *eigen* vector library which *dynet* depends on.<br>
-```sudo apt-get install mercurial```
-* `cmake` is used by *dynet* to build its Makefile.<br>
-```sudo apt-get install cmake```
+`sudo apt-get install mercurial`
 * `git` is used to fetch the source code for *dynet*.<br>
-```sudo apt-get install git-core```
-* `swig` eventually creates the `scala` interface for *dynet*.
-```sudo apt-get install swig```
+`sudo apt-get install git-core`
+* `cmake` is used by *dynet* to build its Makefile.<br>
+`sudo apt-get install cmake`
+* `swig` eventually creates the `scala` interface for *dynet*.<br>
+`sudo apt-get install swig`
 * `java` is used both by `sbt` and `scala`.<br>
-```sudo apt-get install default-jdk```
+`sudo apt-get install default-jdk`
+* `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
+`echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list`<br>
+`sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823`<br>
+`sudo apt-get update`<br>
+`sudo apt-get install sbt`
+* `scala` is used at the end to test an example application.  Version 2.11 is currently installed, which matches the `swig` configuration.<br>
+`sudo apt-get install scala`
 
+### Code
 
+The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
 
+* *eigen* is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
+`hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
+* *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
+`git clone https://github.com/clab/dynet.git`
 
+### Build
 
+Once everything is in place, only a few commands are necessary for the build.  These commands assume that you are still in the directory which has `eigen` and `dynet` subdirectories containing the downloaded code.
+```
+cd dynet
+mkdir build
+cd build
+cmake .. -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+```
 
-TODO
+This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
+```
+make -f number-of-cores
+```
+
+### Test
+
+The build should have resulted in several files having been placed in `contrib/swig`:
+
+* `dynet_swigJNI_dylib.jar` which contains the compiled *dynet* library
+* `dynet_swigJNI.jar` which contains the `java` interface to *dynet*
+* `dynet_swigJNI_scala_2.11.jar` (version number may differ) which contains the `scala` interface to *dynet*
+
+A test program is available to check the build.
+```
+cd contrib/swig
+scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.11.jar:target/scala-2.11/classes/ edu.cmu.dynet.examples.XorScala
+```
+
+Expected output is something substantially similar to the text below:
+```
+Running XOR example
+[dynet] random seed: 2817614717
+[dynet] allocating memory: 512MB
+[dynet] memory allocation done.
+Dynet initialized!
+
+Computation graphviz structure:
+digraph G {
+...
+}
+
+Training...
+iter = 0, loss = 20667546
+...
+iter = 29, loss = 8.7239105E-10
+...
+```
 
 ## On Windows
+
+TODO
