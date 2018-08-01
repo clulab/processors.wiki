@@ -54,6 +54,30 @@ iter = 28, loss = 5.77316E-14
 iter = 29, loss = 1.15463195E-14
 ```
 
-## On Linux
+## On Linux (Ubuntu)
+
+### Required tools
+
+You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, the possible missing pieces are "essential build tools," `hg` (mercurial), `cmake`, `git`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
+
+* "Essential build tools" are unnamed utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
+```sudo apt-get install build-essential```
+* `hg` (mercurial) is used only to fetch the source code to the *eigen* vector library which *dynet* depends on.<br>
+```sudo apt-get install mercurial```
+* `cmake` is used by *dynet* to build its Makefile.<br>
+```sudo apt-get install cmake```
+* `git` is used to fetch the source code for *dynet*.<br>
+```sudo apt-get install git-core```
+* `swig` eventually creates the `scala` interface for *dynet*.
+```sudo apt-get install swig```
+* `java` is used both by `sbt` and `scala`.<br>
+```sudo apt-get install default-jdk```
+
+
+
+
+
 
 TODO
+
+## On Windows
