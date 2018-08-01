@@ -103,7 +103,7 @@ cmake .. -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG
 
 This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
 ```
-make -f number-of-cores
+make -j number-of-cores
 ```
 
 ### Test
