@@ -56,7 +56,7 @@ iter = 29, loss = 1.15463195E-14
 
 ## On Linux (Ubuntu)
 
-### Tools
+### Tool
 
 You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, possible missing pieces include "essential build tools," `hg` (mercurial), `git`, `cmake`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
 
