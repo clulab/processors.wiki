@@ -73,7 +73,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 * `java` is used both by `sbt` and `scala`.<br>
 `sudo apt-get install default-jdk`
 * `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
-`echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list`<br>
+```echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list```<br>
 `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823`<br>
 `sudo apt-get update`<br>
 `sudo apt-get install sbt`
