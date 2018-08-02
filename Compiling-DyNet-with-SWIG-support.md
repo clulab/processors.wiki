@@ -143,6 +143,16 @@ iter = 0, loss = 20667546
 iter = 29, loss = 8.7239105E-10
 ...
 ```
+### Update
+
+The instructions above resulted in a jar file appropriate for Scala 2.11.  It is possible to build for version 2.12 as well.
+
+* If you just finished testing, it is probably better to get out of the build directory and back into the one that contains subdirectories `eigen` and `dynet`.<br>
+`cd ../../../..`
+* Remove the older version of `scala`.<br>
+`sudo apt-get remove scala`
+* Install the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
+`sudo wget http://scala-lang.org/files/archive/scala-2.12.4.deb`
 
 ## On Windows
 
