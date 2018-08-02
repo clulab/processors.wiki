@@ -145,14 +145,34 @@ iter = 29, loss = 8.7239105E-10
 ```
 ### Update
 
-The instructions above resulted in a jar file appropriate for Scala 2.11.  It is possible to build for version 2.12 as well.
+The instructions above resulted in a jar file appropriate for Scala 2.11, which is the default set in one of the files.  It is possible to build for version 2.12 as well.
 
 * If you just finished testing, it is probably better to get out of the build directory and back into the one that contains subdirectories `eigen` and `dynet`.<br>
 `cd ../../../..`
 * Remove the older version of `scala`.<br>
 `sudo apt-get remove scala`
-* Install the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
+* Download the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
 `sudo wget http://scala-lang.org/files/archive/scala-2.12.4.deb`
+* Now install it.<br>
+`sudo dpkg -i scala-2.12.4.deb`
+* Change directory again in preparation for a new build.<br>
+`cd dynet`
+* Move the previous build out of the way.<br>
+`mv build build_scala_2.11`
+* Create a directory for the new build and `cd` to it.<br>
+`mkdir build_scala_2.12`<br>
+`cd build_scala_2.12`
+* Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
+```
+cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+```
+* Run `make` as before.<br>
+`make -j number-of-cores`
+* Test again, using the updated but abbreviated Scala version number, which is 2.12 here.
+```
+cd contrib/swig
+scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala
+```
 
 ## On Windows
 
