@@ -60,40 +60,41 @@ iter = 29, loss = 1.15463195E-14
 
 You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, possible missing pieces include "essential build tools," `hg` (mercurial), `git`, `cmake`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
 
-* "Essential build tools" are miscellaneous utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
+1. "Essential build tools" are miscellaneous utility programs that yet other programs expect to have already been installed.  To avoid surprises, double check:<br>
 `sudo apt-get install build-essential`
-* `hg` (mercurial) is used only to fetch the source code to the *eigen* vector library which *dynet* depends on.<br>
+1. `hg` (mercurial) is used only to fetch the source code to the *eigen* vector library which *dynet* depends on.<br>
 `sudo apt-get install mercurial`
-* `git` is used to fetch the source code for *dynet*.<br>
+1. `git` is used to fetch the source code for *dynet*.<br>
 `sudo apt-get install git-core`
-* `cmake` is used by *dynet* to build its Makefile.<br>
+1. `cmake` is used by *dynet* to build its Makefile.<br>
 `sudo apt-get install cmake`
-* `swig` eventually creates the `scala` interface for *dynet*.<br>
+1. `swig` eventually creates the `scala` interface for *dynet*.<br>
 `sudo apt-get install swig`
-* `java` is used both by `sbt` and `scala`.<br>
+1. `java` is used both by `sbt` and `scala`.<br>
 `sudo apt-get install default-jdk`
-* `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
-```
-echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
-sudo apt-get update
-sudo apt-get install sbt
-```
-* `scala` is used at the end to test an example application.  Version 2.11 is currently installed, which matches the `swig` configuration.<br>
+1. `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
+   ```
+   echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+   sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
+   sudo apt-get update
+   sudo apt-get install sbt
+   ```
+1. `scala` is used at the end to test an example application.  Version 2.11 is currently installed, which matches the `swig` configuration.<br>
 `sudo apt-get install scala`
 
 ### Code
 
 The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are distributed in source form and must be downloaded before they can be built.  These files will be written locally to the current directory, so `cd` to a good place first.
 
-* *eigen* is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
+1. *eigen* is retrieved with `hg` (mercurial) and will be automatically saved to a newly created `eigen` directory.<br>
 `hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
-* *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
+1. *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
 `git clone https://github.com/clab/dynet.git`
-* A single line needs to be appended to one of the *dynet* files, which can be done with the `echo` command.  This is a job for copy and paste.
-```
-echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> contrib/swig/build.sbt
-```
+1. A single line needs to be appended to one of the *dynet* files, which can be done with the `echo` command.  This is a job for copy and paste.
+   ```
+   echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> 
+   contrib/swig/build.sbt
+   ```
 
 ### Build
 
@@ -147,32 +148,32 @@ iter = 29, loss = 8.7239105E-10
 
 The instructions above resulted in a jar file appropriate for Scala 2.11, which is the default set in one of the files.  It is possible to build for version 2.12 as well.
 
-* If you just finished testing, it is probably better to get out of the build directory and back into the one that contains subdirectories `eigen` and `dynet`.<br>
+1. If you just finished testing, it is probably better to get out of the build directory and back into the one that contains subdirectories `eigen` and `dynet`.<br>
 `cd ../../../..`
-* Remove the older version of `scala`.<br>
+1. Remove the older version of `scala`.<br>
 `sudo apt-get remove scala`
-* Download the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
+1. Download the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
 `sudo wget http://scala-lang.org/files/archive/scala-2.12.4.deb`
-* Now install it.<br>
+1. Now install it.<br>
 `sudo dpkg -i scala-2.12.4.deb`
-* Change directory again in preparation for a new build.<br>
+1. Change directory again in preparation for a new build.<br>
 `cd dynet`
-* Move the previous build out of the way.<br>
+1. Move the previous build out of the way.<br>
 `mv build build_scala_2.11`
-* Create a directory for the new build and `cd` to it.<br>
+1. Create a directory for the new build and `cd` to it.<br>
 `mkdir build_scala_2.12`<br>
 `cd build_scala_2.12`
-* Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
-```
-cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
-```
-* Run `make` as before.<br>
+1. Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
+   ```
+   cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+   ```
+1. Run `make` as before.<br>
 `make -j number-of-cores`
-* Test again, using the updated but abbreviated Scala version number, which is 2.12 here.
-```
-cd contrib/swig
-scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala
-```
+1. Test again, using the updated but abbreviated Scala version number, which is 2.12 here.
+   ```
+   cd contrib/swig
+   scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala
+   ```
 
 ## On Windows
 
