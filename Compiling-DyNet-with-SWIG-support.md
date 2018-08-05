@@ -103,7 +103,7 @@ Once everything is in place, only a few commands are necessary for the build.  T
 cd dynet
 mkdir build
 cd build
-cmake .. -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+cmake .. -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.6
 ```
 
 This should result in a `Makefile` having been placed in the current directory.  For this next step, you need to know the number of cores your machine has.  Don't be surprised if this step shows many compiler warnings, but hopefully no errors.
@@ -117,12 +117,12 @@ The build should have resulted in several files having been placed in `contrib/s
 
 * `dynet_swigJNI_dylib.jar` which contains the compiled *dynet* library
 * `dynet_swigJNI.jar` which contains the `java` interface to *dynet*
-* `dynet_swigJNI_scala_2.11.jar` (version number may differ) which contains the `scala` interface to *dynet*
+* `dynet_swigJNI_scala_2.12.jar` (version number may differ) which contains the `scala` interface to *dynet*
 
 A test program is available to check the build.
 ```
 cd contrib/swig
-scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.11.jar:target/scala-2.11/classes/ edu.cmu.dynet.examples.XorScala
+scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala
 ```
 
 Expected output is something substantially similar to the text below:
