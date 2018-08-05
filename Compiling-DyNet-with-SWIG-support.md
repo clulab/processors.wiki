@@ -30,7 +30,7 @@ Before running the commands below:
 * Make sure that you use `sbt` version `1.1.x`. sbt version `0.x` doesn't work.
 * Open `../contrib/swig/build.sbt`, and add the `javaOptions` line discussed in [this issue](https://github.com/clab/dynet/issues/1416). 
 
-`cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON`
+`cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.6`
 
 Make sure that the current directory (`build/`) contains a `Makefile` now.
 
@@ -44,7 +44,7 @@ Change `4` in the command above to the number of cores on your machine. The 13''
 
 You should have 3 jar files in this directory. Then run this command in the same directory:
 
-`scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.11.jar:target/scala-2.11/classes/ edu.cmu.dynet.examples.XorScala`
+`scala -cp dynet_swigJNI.jar:dynet_swigJNI_dylib.jar:dynet_swigJNI_scala_2.12.jar:target/scala-2.12/classes/ edu.cmu.dynet.examples.XorScala`
 
 You should see some output ending with these lines:
 ```
