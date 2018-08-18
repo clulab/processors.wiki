@@ -90,10 +90,10 @@ The *eigen* vector library and *dynet* "Dynamic Neural Network Toolkit" are dist
 `hg clone https://bitbucket.org/eigen/eigen/ -r b2e267d`
 1. *dynet* is similarly retrieved with `git` and will be automatically saved to a newly created `dynet` directory.<br>
 `git clone https://github.com/clab/dynet.git`
-1. A single line needs to be appended to one of the *dynet* files, which can be done with the `echo` command.  This is a job for copy and paste.
+1. A single line needs to be appended to one of the *dynet* files, which can be done with the `echo` command.  This has to end up on a single line, but it is otherwise a good job for copy and paste.
    ```
    echo -e "\njavaOptions in Test ++= Seq(\"-Xms1G\", \"-XX:+CMSClassUnloadingEnabled\", \"-XX:+UseConcMarkSweepGC\")" >> 
-   contrib/swig/build.sbt
+   dynet/contrib/swig/build.sbt
    ```
 
 ### Build
