@@ -153,9 +153,9 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
 1. Remove the older version of `scala`.<br>
 `sudo apt-get remove scala`
 1. Download the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
-`sudo wget http://scala-lang.org/files/archive/scala-2.12.4.deb`
+`sudo wget http://scala-lang.org/files/archive/scala-2.12.6.deb`
 1. Now install it.<br>
-`sudo dpkg -i scala-2.12.4.deb`
+`sudo dpkg -i scala-2.12.6.deb`
 1. Change directory again in preparation for a new build.<br>
 `cd dynet`
 1. Move the previous build out of the way.<br>
@@ -165,7 +165,7 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
 `cd build_scala_2.12`
 1. Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
    ```
-   cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+   cmake .. -DSCALA_VERSION=2.12.6 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
    ```
 1. Run `make` as before.<br>
 `make -j number-of-cores`
