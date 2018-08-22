@@ -19,6 +19,10 @@
 ### Clone DyNet:
 `git clone https://github.com/clab/dynet.git`
 
+Let's use a stable tag:
+
+`git checkout tags/2.0.3 -b 2.0.3`
+
 ### Compile the C++ DyNet with SWIG support:
 `cd dynet/`
 
