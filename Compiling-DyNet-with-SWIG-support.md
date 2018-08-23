@@ -85,7 +85,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
    sudo apt-get update
    sudo apt-get install sbt
    ```
-1. `scala` is used at the end to test an example application.  Version 2.11.11 is the version that will be installed by default at the time of this writing, and it matches the `swig` configuration.<br>
+1. `scala` is used at the end to test an example application.  Version 2.11.12 is the version that will be installed by default at the time of this writing, and it matches the `swig` configuration that expects 2.11.X.<br>
 `sudo apt-get install scala`
 
 ### Code
