@@ -1,5 +1,7 @@
 # Compiling DyNet with SWIG support
 
+For the preparation of the DyNet libraries that are included in this repository, we standardized across the platforms on Oracle Java 1.8.0_162 and Scala 2.11.11 and 2.12.4.  These particular versions aren't necessarily required, but they are the ones tested and the ones to use for replication.  The instructions below explain how to install the current versions, which may be newer than what we used.
+
 ## On Mac OS X
 
 ###  Install homebrew, if you don't have it:
@@ -74,7 +76,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 `sudo apt-get install cmake`
 1. `swig` eventually creates the `scala` interface for *dynet*.<br>
 `sudo apt-get install swig`
-1. `java` is used both by `sbt` and `scala`.<br>
+1. `java` is used both by `sbt` and `scala`.  It is likely to be pre-installed, but this command will get the current version if not.<br>
 `sudo apt-get install default-jdk`
 1. `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
    ```
@@ -83,7 +85,7 @@ You may not have pre-installed all the tools required for the procedure.  Depend
    sudo apt-get update
    sudo apt-get install sbt
    ```
-1. `scala` is used at the end to test an example application.  Version 2.11 is the version that will be installed by default at the time of this writing, and it matches the `swig` configuration.<br>
+1. `scala` is used at the end to test an example application.  Version 2.11.11 is the version that will be installed by default at the time of this writing, and it matches the `swig` configuration.<br>
 `sudo apt-get install scala`
 
 ### Code
@@ -157,9 +159,9 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
 1. Remove the older version of `scala`.<br>
 `sudo apt-get remove scala`
 1. Download the newer version, which doesn't seem to be available via `apt-get`.  This will write the file to the current directory.<br>
-`sudo wget http://scala-lang.org/files/archive/scala-2.12.6.deb`
+`sudo wget http://scala-lang.org/files/archive/scala-2.12.4.deb`
 1. Now install it.<br>
-`sudo dpkg -i scala-2.12.6.deb`
+`sudo dpkg -i scala-2.12.4.deb`
 1. Change directory again in preparation for a new build.<br>
 `cd dynet`
 1. Move the previous build out of the way.<br>
@@ -169,7 +171,7 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
 `cd build_scala_2.12`
 1. Run the `cmake` command again, but add a parameter that specifies the Scala version to be used.
    ```
-   cmake .. -DSCALA_VERSION=2.12.6 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
+   cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
    ```
 1. Run `make` as before.<br>
 `make -j number-of-cores`
