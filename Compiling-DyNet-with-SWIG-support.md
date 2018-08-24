@@ -21,7 +21,7 @@ For the preparation of the DyNet libraries that are included in this repository,
 ### Clone DyNet:
 `git clone https://github.com/clab/dynet.git`
 
-Let's use a stable tag:
+OPTIONAL, if you choose to use a stable tag:
 
 `git checkout tags/2.0.3 -b 2.0.3`
 
