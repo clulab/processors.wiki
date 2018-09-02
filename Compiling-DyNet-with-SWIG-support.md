@@ -48,7 +48,7 @@ Make sure that the current directory (`build/`) contains a `Makefile` now.
 
 Change `4` in the command above to the number of cores on your machine. The 13'' MacBook Pro, for example, has 2 cores.
 
-### Check that the compilation succeeded:
+### Check that the compilation succeeded (Scala):
 
 `cd contrib/swig`
 
@@ -62,6 +62,21 @@ You should see some output ending with these lines:
 iter = 27, loss = 1.8207658E-13
 iter = 28, loss = 5.77316E-14
 iter = 29, loss = 1.15463195E-14
+```
+
+### Check that the compilation succeeded (Python):
+
+```
+cd python
+python
+```
+
+In the Python REPL type:
+
+```
+import dynet as dy
+print(dy.__version__)
+pc = dy.ParameterCollection()
 ```
 
 ## On Linux (Ubuntu)
