@@ -38,6 +38,8 @@ Before running the commands below:
 
 `cmake .. -DEIGEN3_INCLUDE_DIR=/usr/local/include/eigen3/ -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON -DSCALA_VERSION=2.12.4`
 
+(If you want to generate the Python wrapper as well, add `` -DPYTHON=`which python` `` to the previous command.)
+
 Make sure that the current directory (`build/`) contains a `Makefile` now.
 
 `make -j 4`
