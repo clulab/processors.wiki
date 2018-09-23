@@ -193,7 +193,7 @@ The instructions above resulted in a jar file appropriate for Scala 2.11, which 
    cmake .. -DSCALA_VERSION=2.12.4 -DEIGEN3_INCLUDE_DIR=../../eigen -DENABLE_CPP_EXAMPLES=ON -DENABLE_SWIG=ON
    ```
 1. Run `make` as before.<br>
-`make -j number-of-cores`
+`make`
 1. Test again, using the updated but abbreviated Scala version number, which is 2.12 here.
    ```
    cd contrib/swig
