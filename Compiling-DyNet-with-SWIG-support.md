@@ -81,6 +81,8 @@ pc = dy.ParameterCollection()
 
 ## On Linux (Ubuntu)
 
+These instructions are written with Ubuntu 18.04 in mind, but notes are being added for other versions as issues are encountered.
+
 ### Tool
 
 You may not have pre-installed all the tools required for the procedure.  Depending on the completeness of the installation, possible missing pieces include "essential build tools," `hg` (mercurial), `git`, `cmake`, `swig`, `java`, `sbt`, and `scala`.  Whether or not these are already installed can often be tested with the `which` command.
@@ -93,8 +95,24 @@ You may not have pre-installed all the tools required for the procedure.  Depend
 `sudo apt-get install git-core`
 1. `cmake` is used by *dynet* to build its Makefile.<br>
 `sudo apt-get install cmake`
-1. `swig` eventually creates the `scala` interface for *dynet*.<br>
-`sudo apt-get install swig`
+1. `swig` eventually creates the `scala` interface for *dynet*.  Version 3.0.11+ is required.
+    1. For Ubuntu 18.04, the standard version suffices.<br>
+    `sudo apt-get install swig`
+    1. For Ubuntu 16.04, the standard version is 3.0.8, so an alternative procedure is required.
+    These are based on instructions at [http://weegreenblobbie.com/?p=263](http://weegreenblobbie.com/?p=263).
+      ```
+        mkdir swig
+        cd swig
+        sudo apt-get install libpcre3-dev
+        wget -O swig-3.0.12.tar.gz https://downloads.sourceforge.net/project/swig/swig/swig-3.0.12/swig-3.0.12.tar.gz?r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fswig%2Ffiles%2Fswig%2Fswig-3.0.12%2Fswig-3.0.12.tar.gz%2Fdownload&ts=1486782132&use_mirror=superb-sea2
+        tar xf swig-3.0.12.tar.gz
+        cd swig-3.0.12
+        ./configure --prefix=/usr
+        make
+        sudo make install
+        swig -version
+        cd ../..
+      ```
 1. `java` is used both by `sbt` and `scala`.  It is likely to be pre-installed, but this command will get the current version if not.<br>
 `sudo apt-get install default-jdk`
 1. `sbt` helps `swig` provide the `scala` interface.  It is unfortunately not available from a preconfigured server, so more than one command is involved:<br>
