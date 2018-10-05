@@ -30,7 +30,7 @@ credentials += Credentials("Sonatype Nexus Repository Manager",
 
 All artifacts, within a project which is released to Maven, must be signed. This plugin does the artifact signing work for us.
 * Install it by creating a plugin file: `~/.sbt/1.0/plugins/gpg.sbt` containing this plugin specification:
-`addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.1.0")`
+`addSbtPlugin("com.jsuereth" % "sbt-pgp" % "2.0.0-M2")`
 Additional installation information is available here: http://www.scala-sbt.org/sbt-pgp/
 
 ### Step 3: Create and Publish PGP keys
