@@ -3,11 +3,13 @@ How to Use Github for Processors
 
 1. Read a github tutorial. There are many good ones on the web. The trickiest thing with Git is understanding branches. This tutorial might be helpful: http://git-scm.com/book/en/Git-Branching-Branching-Workflows. This is a more detailed tutorial, if you really want to understand how things work (although the instructions below might be sufficient for most things): http://ftp.newartisans.com/pub/git.from.bottom.up.pdf. 
 
-2. To get a copy of `processors` and start working with git, please follow these steps:
+2. To get a copy of [`processors`](https://github.com/clulab/processors) and start working with git, please follow these steps:
 
-	`git clone https://github.com/sistanlp/processors.git`
+```
+git clone https://github.com/clulab/processors.git
+```
 
-	(Similar instructions exist for all other projects hosted in github.)
+Similar instructions exist for all other projects hosted in GitHub.
 
 3. By default you will be in the `master` branch. To see what local branches you have, and which one you are in, type (the branch marked with "*" is the branch you are in):
 
@@ -15,17 +17,20 @@ How to Use Github for Processors
 
 4. Please work from your own branch for every major change (see next chapter for best-practice rules). To create a new local branch, type:
 
-	`git checkout -b my_new_branch`
+	`git checkout -b my-new-branch`
 
 5. After you make some changes, you can the status of files with `git status`. To add a new file and then commit it, use the instructions below. Note that, if you your comments are very verbose (and they should be!), it is best to use `git commit -a`: this will open a separate editor where you can type your commit message.
 
-	`git add my_new_file`
-
-	`git commit -am "description of my first commit"`
+```
+git add my-new-file
+git commit -am "description of my first commit"
+```
 
 6. You have to publish the changes in your branch to a _remote_ branch, so that other people can see your contributions. You do this by:
 
-	`git push origin my_new_branch`
+```
+git push origin my-new-branch
+```
 
 7. When your changes are ready to be merged into the `master` branch, check with your advisor about which protocol to use. For some projects that are more sensitive (e.g., `processors` or `reach`) merges into the `master` branch are handled using `pull requests`. Follow step 8 if you are in this situation. For other projects, merging into `master` may be directly allowed. In this situation, skip step 8 and follow step 9.
 
@@ -37,7 +42,7 @@ How to Use Github for Processors
 
 	`git pull origin master` (which updates the local master with changes published in the remote master)
 
-	`git merge my_new_branch` (merge your local branch into local master. **Resolve any conflicts reported by git here, if necessary.**)
+	`git merge my-new-branch` (merge your local branch into local master. **Resolve any conflicts reported by git here, if necessary.**)
 
 	`git commit -a` (commit the merged master locally. **Summarize the changes made in your branch in the commit comments.** Note: this step is not necessary if the merge above completed successfully without any manual editing.)
 
