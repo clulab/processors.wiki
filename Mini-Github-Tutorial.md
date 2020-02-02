@@ -1,11 +1,11 @@
 How to Use Github for Processors
 ================================
 
-1. Read a github tutorial. There are many good ones on the web. The trickiest thing with Git is understanding branches. This tutorial might be helpful: http://git-scm.com/book/en/Git-Branching-Branching-Workflows. This is a more detailed tutorial, if you really want to understand how things work (although the instructions below might be sufficient for most things): http://ftp.newartisans.com/pub/git.from.bottom.up.pdf. 
+1. Read a GitHub tutorial. There are many good ones on the web. The trickiest thing with Git is understanding branches. This tutorial might be helpful: http://git-scm.com/book/en/Git-Branching-Branching-Workflows. This is a more detailed tutorial, if you really want to understand how things work (although the instructions below might be sufficient for most things): http://ftp.newartisans.com/pub/git.from.bottom.up.pdf. 
 
 2. To get a copy of [`processors`](https://github.com/clulab/processors) and start working with git, please follow these steps:
 
-```
+```bash
 git clone https://github.com/clulab/processors.git
 ```
 
@@ -13,18 +13,24 @@ Similar instructions exist for all other projects hosted in GitHub.
 
 3. By default you will be in the `master` branch. To see what local branches you have, and which one you are in, type (the branch marked with "*" is the branch you are in):
 
-	`git branch`
-
-4. Please work from your own branch for every major change (see next chapter for best-practice rules). To create a new local branch, type:
-
-	`git checkout -b my-new-branch`
-
-5. After you make some changes, you can the status of files with `git status`. To add a new file and then commit it, use the instructions below. Note that, if you your comments are very verbose (and they should be!), it is best to use `git commit -a`: this will open a separate editor where you can type your commit message.
-
+```bash
+git branch
 ```
+
+4. Please work from your own branch for every major change (see next section for best practices). To create a new local branch, type:
+
+```bash
+git checkout -b my-new-branch
+```
+
+5. After you make some changes, you can the status of files with `git status`. To add a new file and then commit it, use the instructions below. Note that, if you your comments are very verbose (and they should be!), it is best to use `git commit`: this will open a separate editor where you can type your commit message.
+
+```bash
 git add my-new-file
-git commit -am "description of my first commit"
+git commit -m "Description of my first commit"
 ```
+
+You might find [these tips on good commit messages](https://chris.beams.io/posts/git-commit/) helpful.
 
 6. You have to publish the changes in your branch to a _remote_ branch, so that other people can see your contributions. You do this by:
 
@@ -58,38 +64,45 @@ General Best-practice Rules for Github
 
 * Do not create too many levels of branching, that is, branches spin-off from another branch. Keep your branch structure as flat as possible, ideally a one-level tree where every branch is a child of "master".
 
-* Use your remote branch (step 6 in the previous chapter) as a place to backup your changes before merging back into master.
+* Use your remote branch (step 6 in the previous section) as a place to backup your changes before merging back into master.
 
 Useful Tips
 ===========
 
-* To save some typing, edit your ~/.gitconfig files and add aliases, e.g.:
+* To save some typing, edit your `~/.gitconfig` files and add aliases, e.g.:
 
-<blockquote>
-[user]<br>
-	&nbsp;&nbsp;email = msurdeanu@email.arizona.edu<br>
-[alias]<br>
-	&nbsp;&nbsp;st = status<br>
-	&nbsp;&nbsp;ci = commit<br>
-	&nbsp;&nbsp;br = branch<br>
-	&nbsp;&nbsp;co = checkout<br>
-	&nbsp;&nbsp;ls = ls-files<br>
-	&nbsp;&nbsp;discard = checkout -- .<br>
-[push]<br>
-	&nbsp;&nbsp;default = tracking<br>
-</blockquote>
+```gitconfig
+[user]
+  email = your-email@yourdomain.com
+  name  = Your Name
+[alias]
+  st = status
+  ci = commit
+  br = branch
+  co = checkout
+  ls = ls-files
+  discard = checkout -- .
+[push]
+  default = tracking
+```
 
-* It is **very** useful to display your current working branch in your Bash prompt (for *nix and Mac folk). You can add the following block to your .bashrc file:
+* It is **very** useful to display your current working branch in your Bash prompt (for *nix and Mac folk). You can add the following block to your `~/.bashrc` file:
 
-<blockquote>
-# first, copy scripts/git-completion.bash to ~/.git-completion.bash <br>
-source ~/.git-completion.bash<br>
-if [ "$USER" = "root" ]; then<br>
-  &nbsp;&nbsp;PS1='\e[1;31m[\u@\h \W$(__git_ps1 " (%s)")]\$\e[0m '<br>
-else<br>
-  &nbsp;&nbsp;PS1='[\u@\h \w$(__git_ps1 " (%s)")]\$ '<br>
+```bash
+# first, copy [`git-completion.bash`](https://github.com/git/git/blob/master/contrib/completion/git-completion.bash) to `~/.git-completion.bash`
+source ~/.git-completion.bash
+```
+
+To ensure the completions are available each time you log in, add the following to your `~/.bashrc`:
+
+```bash
+# bash-completion
+if [ -f ~/.git-completion.bash ]; then
+  sh ~/.git-completion.bash
 fi
-</blockquote>
+```
+
+Similar completions are available for [other shells (ex. zsh) as well]((https://github.com/git/git/blob/master/contrib/completion/).
 
 * If you messed up your current branch, did not commit the changes, and just want to revert to the last checkin, use:
 
