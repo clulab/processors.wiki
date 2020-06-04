@@ -6,6 +6,56 @@
 
 ## Training a Single Task
 
+```
+mtl {
+  maxEpochs = 50
+  epochPatience = 5
+  numberOfTasks = 1
+
+  layers {
+    initial {
+      learnedWordEmbeddingSize = 128
+      charEmbeddingSize = 32
+      charRnnStateSize = 16
+      c2i = "org/clulab/c2i-en.txt"
+    }
+
+    intermediate1 {
+      rnnStateSize = 128
+      useHighwayConnections = true
+      numLayers = 1
+    }
+  }
+
+  task1 {
+    name = "En NER"
+    train = "dynet/en/ner/train.txt"
+    dev = "dynet/en/ner/dev.txt"
+    test = "dynet/en/ner/test.txt"
+    type = "basic"
+
+    layers {
+      final {
+        inference = "viterbi"
+      }
+    }
+  }
+}
+```
+
+```
+Peter   B-PER
+Blackburn       I-PER
+
+BRUSSELS        B-LOC
+1996-08-22      O
+
+The     O
+European        B-ORG
+Commission      I-ORG
+...
+```
+
 ## Temporal Averaging
 
 ## Multi-task Learning
