@@ -68,7 +68,7 @@ mtl {
 ```
 
 Minimally, you have to adjust the `mtl.task1.train`, `mtl.task1.dev`, and `mtl.task1.test` parameters to point to your dataset. The above configuration should produce (at or near) state-of-the-art performance as is. 
-This configuration replicates the approach in [Lample et al., 2016](https://arxiv.org/pdf/1603.01360.pdf).
+This configuration replicates the LSTM-CRF approach in [Lample et al., 2016](https://arxiv.org/pdf/1603.01360.pdf).
 So, if you just want to get started quickly, you can move on to the next step, training a `Metal` classifier. 
 
 For the more curious reader, below is a description of the parameters in the configuration file for a single task:
