@@ -79,6 +79,7 @@ Parameter | Description | Default value
 `mtl.layers` | Configuration of layers shared between all tasks | N/A
 `m.l.initial` | Initial layer in the network, which creates word embeddings. Each word embedding is a concatenation of at least three vectors: (a) a static embedding, i.e., an embedding that is _not_ updated during training, which by default is set to GloVe embeddings (see the paragraph after the table for information on how to change it); (b) a learned word embedding that is adjusted during training; and (c) a character encoding that is produced by a biLSTM over the characters in the word. For more specialized tasks, there are additional components in the word embedding (see the Semantic Role Labeling section). | N/A
 `m.l.i.learnedWordEmbeddingSize` | The size of the learned word embedding | 128
+TODO | | 
 
 ### 3. Training the task
 
