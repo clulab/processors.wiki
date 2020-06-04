@@ -28,7 +28,7 @@ The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown 
 
 ### 2. Configuring the task
 
-Edit the task configuration to adjust it to your needs. For example, this is the [configuration file]() for the NER models we currently use:
+Edit the task configuration to adjust it to your needs. For example, this is the [configuration file](TODO) for the NER models we currently use:
 
 ```
 mtl {
