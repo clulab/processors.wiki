@@ -26,6 +26,10 @@ Commission      I-ORG
 ```
 The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown above. But, if they are, `Metal` enforces additional constraints at runtime, e.g., an `I-X` tag cannot follow a `B-Y` one. 
 
+### 2. Configuring the task
+
+Edit the task configuration to adjust it to your needs. For example, this is the [configuration file]() for the NER models we currently use:
+
 ```
 mtl {
   maxEpochs = 50
