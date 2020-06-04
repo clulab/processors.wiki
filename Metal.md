@@ -160,6 +160,18 @@ It also saves the classifier's output on the test data as `task1.test.output`. N
 ./scripts/conlleval < task1.test.output
 ```
 
+`Metal` also includes a simple shell, so you can test your classifiers on arbitrary input texts. For example, to start the shell using the model saved after epoch3, run:
+
+```
+sbt 'runMain org.clulab.dynet.Metal -shell mtl-en-ner-epoch3'
+```
+This allows you to type text and see the model's output for it. For example:
+```
+(shell)>>> John Doe visited France.
+Input words: John, Doe, visited, France.
+Labels for task #0: B-PER, I-PER, O, B-LOC
+```
+
 ## Temporal Averaging
 
 ## Multi-task Learning
