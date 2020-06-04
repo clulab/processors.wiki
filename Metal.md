@@ -10,7 +10,7 @@ Let's start with a simpler task: named entity recognition (NER). The steps in tr
 
 ### 1. Preparing the datasets
 
-`Metal` expects the data for most of its tasks (note: there are exceptions, see Semantic Role Labeling) to be formatted in a simple two-column format, where the first column contains the words, and the second column contains the labels to be learned. An empty line should be included between sentences. For example, our NER dataset looks like this:
+`Metal` expects the data for most of its tasks (note: there are exceptions, see [Semantic Role Labeling](https://github.com/clulab/processors/wiki/Metal#semantic-role-labeling)) to be formatted in a simple two-column format, where the first column contains the words, and the second column contains the labels to be learned. An empty line should be included between sentences. For example, our NER dataset looks like this:
 
 ```
 Peter   B-PER
@@ -67,7 +67,9 @@ mtl {
 }
 ```
 
-Minimally, you have to adjust the `mtl.task1.train`, `mtl.task1.dev`, and `mtl.task1.test` parameters to point to your dataset. The above configuration should produce (at or near) state-of-the-art performance as is. So, if you just want to get started quickly, you can move on to the next step, training a `Metal` classifier. 
+Minimally, you have to adjust the `mtl.task1.train`, `mtl.task1.dev`, and `mtl.task1.test` parameters to point to your dataset. The above configuration should produce (at or near) state-of-the-art performance as is. 
+This configuration replicates the approach in [Lample et al., 2016](https://arxiv.org/pdf/1603.01360.pdf).
+So, if you just want to get started quickly, you can move on to the next step, training a `Metal` classifier. 
 
 For the more curious reader, below is a description of the parameters in the configuration file for a single task:
 
