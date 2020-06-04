@@ -67,7 +67,7 @@ mtl {
 }
 ```
 
-Minimally, you have to adjust the `mtl.task1.train`, `mtl.task1.dev`, and `mtl.task1.test` parameters to point to your dataset. The above configuration should produce (near) state-of-the-art performance as is. So, if you just want to get started quickly, you can move on to the next step. 
+Minimally, you have to adjust the `mtl.task1.train`, `mtl.task1.dev`, and `mtl.task1.test` parameters to point to your dataset. The above configuration should produce (at or near) state-of-the-art performance as is. So, if you just want to get started quickly, you can move on to the next step, training a `Metal` classifier. 
 
 For the more curious reader, below is a description of the parameters in the configuration file for a single task:
 
