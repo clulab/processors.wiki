@@ -6,6 +6,25 @@
 
 ## Training a Single Task
 
+Let's start with a simpler task: named entity recognition (NER). The steps in training such a task in `Metal` are:
+
+### 1. Preparing the datasets
+
+`Metal` expects the data for most of its task (note: there are exceptions, see Semantic Role Labeling) to be formatted in a simple two-column format, where the first columns contains the words, and the second column contains the labels to be learned. An empty line should be included between sentences. For example, our NER dataset looks like this:
+
+```
+Peter   B-PER
+Blackburn       I-PER
+
+BRUSSELS        B-LOC
+1996-08-22      O
+
+The     O
+European        B-ORG
+Commission      I-ORG
+...
+```
+
 ```
 mtl {
   maxEpochs = 50
@@ -43,18 +62,7 @@ mtl {
 }
 ```
 
-```
-Peter   B-PER
-Blackburn       I-PER
 
-BRUSSELS        B-LOC
-1996-08-22      O
-
-The     O
-European        B-ORG
-Commission      I-ORG
-...
-```
 
 ## Temporal Averaging
 
