@@ -26,6 +26,18 @@ Commission      I-ORG
 ```
 The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown above. For example, they can be part-of-speech tags (see next section). But, if they are in the BIO format, `Metal` enforces additional constraints at runtime, e.g., an `I-X` tag cannot follow a `B-Y` one. 
 
+For the more curious reader, below is a description of the parameters in the configuration file for a single task:
+
+Parameter | Description | Default value
+--- | --- | ---
+`mtl.maxEpochs` | Maximum number of epochs for training | 100
+`mtl.epochPatience` | Early stopping threshold, i.e., stop training if performance on dev does not improve for this many epochs | 5
+`mtl.numberOfTasks` | How many tasks are trained jointly in this MTL setup | N/A
+`mtl.layers` | Configuration of layers shared between all tasks | N/A
+`m.l.initial` | Initial layer in the network, which creates word embeddings. Each word embedding... | N/A
+
+
+
 ### 2. Configuring the task
 
 Edit the task configuration to adjust it to your needs. For example, this is the [configuration file]() for the NER models we currently use:
