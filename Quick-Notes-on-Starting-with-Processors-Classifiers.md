@@ -95,7 +95,7 @@ Then, use the dataset to train a classifier as in the previous section.
 And last, use your classifier to classify some new stuff.
 
 
-#Example implementation of RVF:
+# Example implementation of RVF:
 
 Here’s another “real world” example of using `RVFDatum` with a classifier: 
 https://github.com/clulab/reach-assembly/blob/master/src/main/scala/org/clulab/assembly/relations/classifier/AssemblyRelationClassifier.scala
@@ -117,7 +117,7 @@ In your case, you’ll probably be taking in a `processor.Document`, instead of 
   
 so something like `def mkRVFDatum(doc: Document, label: String): RVFDatum[String, String] = {` maybe?  or perhaps text that you turn into a `Document`...
 
-###FAQ:
+### FAQ:
 
 
 Qn)what is datum
@@ -178,7 +178,7 @@ Caused by: java.lang.ArrayIndexOutOfBoundsException: 1
 Ans:You're only giving a single datum during training, so it has no notion of the other (negative) class (ex. "NONE"/"NOT GRADABLE").
 
 
-###References:
+### References:
 
 [1] https://github.com/clulab/processors/blob/8df48f1f8f21bc53cd07e3d321405590d980ae7f/main/src/main/scala/org/clulab/learning/Datum.scala#L42
 
