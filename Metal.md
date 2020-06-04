@@ -24,7 +24,7 @@ European        B-ORG
 Commission      I-ORG
 ...
 ```
-The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown above. But, if they are, `Metal` enforces additional constraints at runtime, e.g., an `I-X` tag cannot follow a `B-Y` one. 
+The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown above. For example, they can be part-of-speech tags (see next section). But, if they are in the BIO format, `Metal` enforces additional constraints at runtime, e.g., an `I-X` tag cannot follow a `B-Y` one. 
 
 ### 2. Configuring the task
 
@@ -67,7 +67,11 @@ mtl {
 }
 ```
 
+Minimally, you have to adjust the `mtl.task1.train`, `mtl.task1.dev`, and `mtl.task1.test` parameters to point to your dataset. The above configuration should produce (near) state-of-the-art performance as is. So, if you just want to get started quickly, you can move on to the next step. 
 
+### 3. Training the task
+
+### 4. Testing a trained model
 
 ## Temporal Averaging
 
