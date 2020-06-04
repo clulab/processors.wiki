@@ -94,7 +94,7 @@ sbt 'runMain org.clulab.dynet.Metal -conf <YOUR-CONFIG-FILE> -train <YOUR-MODEL-
 
 For example, we train our NER with this command:
 ```
-sbt 'runMain org.clulab.dynet.Metal -conf org/clulab/mtl-en-ner.conf -train model-name'
+sbt 'runMain org.clulab.dynet.Metal -conf org/clulab/mtl-en-ner.conf -train mtl-en-ner'
 ```
 
 This command will output various statistics as training progresses, e.g., cumulative loss, performance after each epoch. For example, here is some sample output from training the above NER:
@@ -144,7 +144,21 @@ This command will output various statistics as training progresses, e.g., cumula
 ...
 ```
 
+`Metal` saves the model after each epoch. Note that a model in `Metal` consists of two files: one with the `.rnn` extension, which contains the DyNet parameters, and another with the `.x2i` extension, which contains other necessary meta data such as dictionaries of words and characters. Both files have the prefix provided in the command line. For example, the model files saved after epoch 3 by the previous command are called: `mtl-en-ner-epoch3.rnn` and `mtl-en-ner-epoch3.x2i`. 
+
 ### 4. Testing a trained model
+
+Once training completes at least one epoch, you can start testing your trained model. For example, if you want to test the model after epoch 3, run the command:
+
+```
+sbt 'runMain org.clulab.dynet.Metal -conf org/clulab/mtl-en-ner.conf -test mtl-en-ner-epoch3'
+```
+
+The above command reports some internal evaluation measures such as accuracy and micro F1 scores for each label. 
+It also saves the classifier's output on the test data as `task1.test.output`. Note: if you want to run the official CoNLL scorer on this file, run:
+```
+./scripts/conlleval < task1.test.output
+```
 
 ## Temporal Averaging
 
