@@ -167,10 +167,11 @@ sbt 'runMain org.clulab.dynet.Metal -shell mtl-en-ner-epoch3'
 ```
 This allows you to type text and see the model's output for it. For example:
 ```
-(shell)>>> John Doe visited France.
-Input words: John, Doe, visited, France.
-Labels for task #0: B-PER, I-PER, O, B-LOC
+(shell)>>> John Doe visited France .
+Input words: John, Doe, visited, France, .
+Labels for task #0: B-PER, I-PER, O, B-LOC, O
 ```
+Important note: this shell only includes a white-space tokenizer; so, please separate the words in your text with white spaces.
 
 ## Temporal Averaging
 
