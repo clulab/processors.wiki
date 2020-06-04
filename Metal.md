@@ -107,7 +107,7 @@ glove {
   isResource = true
 }
 ```
-Note that because one of our design goals was to minimize deep learning resources, we pre-filtered GloVe embeddings to only contain words that occur more than 10 times in the Gigaword corpus. If you wish to change the type of word embeddings you use, just adjust the `glove.matrixResourceName` to the file name with your embeddings, and set `glove.isResource` to `false`, to indicate that this is a file on disk not a resource in the class path. 
+Note that because one of our design goals was to minimize deep learning resources, we pre-filtered GloVe embeddings to only contain words that occur more than 10 times in the Gigaword corpus. If you wish to change the type of word embeddings you use, adjust the `glove.matrixResourceName` to the file name with your embeddings, and set `glove.isResource` to `false`, to indicate that this is a file on disk not a resource in the class path. 
 
 
 ### 3. Training a classifier for the task
