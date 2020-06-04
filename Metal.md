@@ -24,6 +24,7 @@ European        B-ORG
 Commission      I-ORG
 ...
 ```
+The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown above. But, if they are, `Metal` enforces additional constraints at runtime, e.g., an `I-X` tag cannot follow a `B-Y` one. 
 
 ```
 mtl {
