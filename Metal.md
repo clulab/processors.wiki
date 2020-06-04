@@ -81,9 +81,34 @@ Parameter | Description | Default value
 `mtl.layers` | Configuration of layers shared between all tasks | N/A
 `m.l.initial` | Initial layer in the network, which creates word embeddings. Each word embedding is a concatenation of at least three vectors: (a) a static embedding, i.e., an embedding that is _not_ updated during training, which by default is set to GloVe embeddings (see the paragraph after the table for information on how to change it); (b) a learned word embedding that is adjusted during training; and (c) a character encoding that is produced by a biLSTM over the characters in the word. For more specialized tasks, there are additional components in the word embedding (see the Semantic Role Labeling section). | N/A
 `m.l.i.learnedWordEmbeddingSize` | The size of the learned word embedding | 128
-TODO | | 
+`m.l.i. charEmbeddingSize` | | 32 
+`m.l.i.charRnnStateSize` | | 16 
+`m.l.i.c2i` | | "org/clulab/c2i-en.txt"
+`mtl.layers.intermediate1` | | 
+`m.l.i.rnnStateSize` | | 128
+`m.l.i.useHighwayConnections` | | false
+`m.l.i.numLayers` | | 1
+`mtl.layers.intermediate`_i_ | | N/A
+`mtl.task1` | | N/A
+`m.t.name` | | N/A
+`m.t.train` | | N/A
+`m.t.dev` | | N/A
+`m.t.test` | | N/A
+`m.t.type` | | "basic"
+`m.t.layers` | | N/A
+`m.t.l.final` | | N/A
+`m.t.t.inference` | | "greedy"
 
-TODO: discuss static embeddings
+As mentioned above, `Metal` comes preconfigured with GloVe embeddings, which are used in a _static_ way, i.e., they are not updated during training. This design choice was made so that this large resource can be shared between different tasks. These words embeddings are configured in a separate configuration file, called `glove.conf`, which by default looks like this:
+
+```
+glove {
+  matrixResourceName = "/org/clulab/glove/glove.840B.300d.10f.txt"
+  isResource = true
+}
+```
+Note that because one of our design goals was to minimize deep learning resources, we pre-filtered GloVe embeddings to only contain words that occur more than 10 times in the Gigaword corpus. If you wish to change the type of word embeddings you use, just adjust the `glove.matrixResourceName` to the file name with your embeddings, and set `glove.isResource` to `false`, to indicate that this is a file on disk not a resource in the class path. 
+
 
 ### 3. Training a classifier for the task
 
