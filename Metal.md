@@ -81,7 +81,7 @@ Parameter | Description | Default value
 `mtl.layers` | Configuration of layers shared between all tasks | N/A
 `m.l.initial` | Initial layer in the network, which creates word embeddings. Each word embedding is a concatenation of at least three vectors: (a) a static embedding, i.e., an embedding that is _not_ updated during training, which by default is set to GloVe embeddings (see the paragraph after the table for information on how to change it); (b) a learned word embedding that is adjusted during training; and (c) a character encoding that is produced by a biLSTM over the characters in the word. For more specialized tasks, there are additional components in the word embedding (see the Semantic Role Labeling section). | N/A
 `m.l.i.learnedWordEmbeddingSize` | The size of the learned word embedding | 128
-`m.l.i. charEmbeddingSize` | | 32 
+`m.l.i. charEmbeddingSize` | TODO | 32 
 `m.l.i.charRnnStateSize` | | 16 
 `m.l.i.c2i` | | "org/clulab/c2i-en.txt"
 `mtl.layers.intermediate1` | | 
@@ -180,7 +180,7 @@ sbt 'runMain org.clulab.dynet.Metal -conf org/clulab/mtl-en-ner.conf -test mtl-e
 ```
 
 The above command reports some internal evaluation measures such as accuracy and micro F1 scores for each label. 
-It also saves the classifier's output on the test data as `task1.test.output`. Note: if you want to run the official CoNLL scorer on this file, run:
+It also saves the classifier's output on the test data as `task1.test.output`. Note: the scores reported by `Metal` are not the official CoNLL scores. If you want to run the official CoNLL scorer on the output file, run:
 ```
 ./scripts/conlleval < task1.test.output
 ```
@@ -200,9 +200,13 @@ Important note: this shell only includes a white-space tokenizer, so, please sep
 
 ## Temporal Averaging
 
+`Metal` includes functionality to average the parameters of multiple epochs. This is similar to [temporal ensembling](https://arxiv.org/pdf/1610.02242.pdf) but not exactly the same: temporal ensembles are proper ensembles that use multiple base models. Our temporal averaging approach averages the parameters of multiple epochs to produce a _single_ model, which has the same runtime overhead as any individual model. We observed empirically that this trick yields a 1 - 2 F1 points improvements in the performance on all the tasks we experimented with. To generate such an average, use the `ModelAveraging` class to average the epochs with the highest performance in dev. For example, if you want to average epochs 2, 3, and 5 for the above NER classifier, run this command:
+
 ```
 sbt 'runMain org.clulab.dynet/ModelAveraging mtl-en-ner-epoch2 mtl-en-ner-epoch3 mtl-en-ner-epoch5 mtl-en-ner-avg-e2e3e5'
 ```
+
+The output model (`mtl-en-ner-avg-e2e3e5`) can then be used as a regular model.
 
 ## Multi-task Learning
 
