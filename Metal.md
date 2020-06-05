@@ -200,6 +200,10 @@ Important note: this shell only includes a white-space tokenizer, so, please sep
 
 ## Temporal Averaging
 
+```
+sbt 'runMain org.clulab.dynet/ModelAveraging mtl-en-ner-epoch2 mtl-en-ner-epoch3 mtl-en-ner-epoch5 mtl-en-ner-avg-e2e3e5'
+```
+
 ## Multi-task Learning
 
 ## Semantic Role Labeling
