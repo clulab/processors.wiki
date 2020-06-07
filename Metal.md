@@ -78,21 +78,21 @@ Parameter | Description | Default value
 `mtl.maxEpochs` | Maximum number of epochs for training | 100
 `mtl.epochPatience` | Early stopping threshold, i.e., stop training if performance on dev does not improve for this many epochs | 5
 `mtl.numberOfTasks` | How many tasks are trained jointly in this MTL setup | N/A
-`mtl.learningRate` | | 0.001
-`mtl.trainer` | | "adam"
-`mtl.batchSize` | | 1
+`mtl.learningRate` | Learning rate | 0.001
+`mtl.trainer` | Type of optimizer used. Accepted values: "adam", "rmsprop", and "sgd". | "adam"
+`mtl.batchSize` | How many sentences are included in each batch | 1
 `mtl.layers` | Configuration of layers shared between all tasks | N/A
 `m.l.initial` | Initial layer in the network, which creates word embeddings. Each word embedding is a concatenation of at least three vectors: (a) a static embedding, i.e., an embedding that is _not_ updated during training, which by default is set to GloVe embeddings (see the paragraph after the table for information on how to change it); (b) a learned word embedding that is adjusted during training; and (c) a character encoding that is produced by a biLSTM over the characters in the word. For more specialized tasks, there are additional components in the word embedding (see the Semantic Role Labeling section). | N/A
-`m.l.i.learnedWordEmbeddingSize` | The size of the learned word embedding | 128
-`m.l.i. charEmbeddingSize` | TODO | 32 
-`m.l.i.charRnnStateSize` | | 16 
-`m.l.i.c2i` | | "org/clulab/c2i-en.txt"
-`mtl.layers.intermediate1` | | 
-`m.l.i.rnnStateSize` | | 128
-`m.l.i.useHighwayConnections` | | false
-`m.l.i.numLayers` | | 1
-`mtl.layers.intermediate`_i_ | | N/A
-`mtl.task1` | | N/A
+`m.l.i.learnedWordEmbeddingSize` | Size of the learned word embedding | 128
+`m.l.i. charEmbeddingSize` | Size of the learned character embedding that is the input to the character biLSTM | 32 
+`m.l.i.charRnnStateSize` | Size of the character LSTM's hidden state. Because we use a biLSTM to encode characters, the output state for the biLSTM is twice this value.  | 16 
+`m.l.i.c2i` | File that maps characters to unique integer indices that are used internally by `Metal`. The provided file for English contains characters that were extracted from the 1-billion-word-language-modeling-benchmark-r13output. We use two special characters: 0, which stands for UNKNOWN, and 1, which stands for  the virtual character end of sentence (EOS). The first column in this file contains characters stored as integers; the second contains the index value. If you use `Metal` for another language, adjust this file to include the relevant characters in that language. | "org/clulab/c2i-en.txt"
+`mtl.layers.intermediate1` | The intermediate layer that operates on top of the vectors produced by the initial layer. Currently this layer is always a biLSTM, but it doesn't have to be. Any layer that takes a sequence of vectors and produces another sequence of vectors would work, e.g., CNNs or transformers.  | 
+`mtl.layers.intermediate`_i_ | `Metal` accepts up to 10 intermediate layers. Just number them using continuous intigers, from `intermediate1` to 'intermediate10`. | N/A
+`m.l.i.rnnStateSize` | Size of the word-level LSTM's hidden state. Because we use a biLSTM in this layer, the output state for the biLSTM is twice this value. | 128
+`m.l.i.useHighwayConnections` | If true, the state vector corresponding to each word concatenates the biLSTM state with the input embedding of the word. | false
+`m.l.i.numLayers` | Number of layers in the biLSTM | 1
+`mtl.task1` |  | N/A
 `m.t.name` | | N/A
 `m.t.train` | | N/A
 `m.t.dev` | | N/A
