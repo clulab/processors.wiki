@@ -28,7 +28,7 @@ The labels do not have to be in the Beginning/Inside/Outside (BIO) format shown 
 
 ### 2. Configuring the task
 
-Edit the task configuration to adjust it to your needs. For example, this is the [configuration file](TODO) for the NER models we currently use:
+Edit the task configuration to adjust it to your needs. For example, this is the [configuration file](https://github.com/clulab/processors/blob/master/main/src/main/resources/org/clulab/mtl-en-ner.conf) for the NER models we currently use:
 
 ```
 mtl {
@@ -86,7 +86,7 @@ Parameter | Description | Default value
 `m.l.i.learnedWordEmbeddingSize` | Size of the learned word embedding | 128
 `m.l.i. charEmbeddingSize` | Size of the learned character embedding that is the input to the character biLSTM | 32 
 `m.l.i.charRnnStateSize` | Size of the character LSTM's hidden state. Because we use a biLSTM to encode characters, the output state for the biLSTM is twice this value.  | 16 
-`m.l.i.c2i` | File that maps characters to unique integer indices that are used internally by `Metal`. The provided file for English contains characters that were extracted from the 1-billion-word-language-modeling-benchmark-r13output. We use two special characters: 0, which stands for UNKNOWN, and 1, which stands for  the virtual character end of sentence (EOS). The first column in this file contains characters stored as integers; the second contains the index value. If you use `Metal` for another language, adjust this file to include the relevant characters in that language. | "org/clulab/c2i-en.txt"
+`m.l.i.c2i` | File that maps characters to unique integer indices that are used internally by `Metal`. The provided file for English contains characters that were extracted from the 1-billion-word-language-modeling-benchmark-r13output. We use two special characters: 0, which stands for UNKNOWN, and 1, which stands for  the virtual character end of sentence (EOS). The first column in this file contains characters stored as integers; the second contains the index value. If you use `Metal` for another language, adjust this file to include the relevant characters in that language. | ["org/clulab/c2i-en.txt"](https://github.com/clulab/processors/blob/master/main/src/main/resources/org/clulab/c2i-en.txt)
 `mtl.layers.intermediate1` | The intermediate layer that operates on top of the vectors produced by the initial layer. Currently this layer is always a biLSTM, but it doesn't have to be. Any layer that takes a sequence of vectors and produces another sequence of vectors would work, e.g., CNNs or transformers.  | 
 `mtl.layers.intermediate`_i_ | `Metal` accepts up to 10 intermediate layers. Just number them using continuous intigers, from `intermediate1` to 'intermediate10`. | N/A
 `m.l.i.rnnStateSize` | Size of the word-level LSTM's hidden state. Because we use a biLSTM in this layer, the output state for the biLSTM is twice this value. | 128
@@ -212,5 +212,68 @@ sbt 'runMain org.clulab.dynet/ModelAveraging mtl-en-ner-epoch2 mtl-en-ner-epoch3
 The output model (`mtl-en-ner-avg-e2e3e5`) can then be used as a regular model.
 
 ## Multi-task Learning
+
+```
+mtl {
+	shardsPerEpoch = 10
+	maxEpochs = 50
+	epochPatience = 5
+	numberOfTasks = 3
+
+	layers {
+		initial {
+			learnedWordEmbeddingSize = 128
+			charEmbeddingSize = 32
+			charRnnStateSize = 16
+			c2i = "org/clulab/c2i-en.txt"
+		}
+
+		intermediate1 {
+			rnnStateSize = 128
+			useHighwayConnections = false
+			numLayers = 1
+		}
+	}
+
+	task1 {
+		name = "En POS tagging"
+		train = "dynet/en/pos/train.txt"
+		dev = "dynet/en/pos/dev.txt"
+		test = "dynet/en/pos/test.txt"
+
+		layers {
+			final {
+				inference = "greedy"
+			}
+		}
+	}
+
+	task2 {
+		name = "En chunking"
+		train = "dynet/en/chunking/train.txt"
+		dev = "dynet/en/chunking/test.txt"
+		test = "dynet/en/chunking/test.txt"
+
+		layers {
+			final {
+				inference = "viterbi"
+			}
+		}
+	}
+
+	task3 {
+		name = "En SRL predicates"
+		train = "dynet/en/srl/train.txt"
+		dev = "dynet/en/srl/dev.txt"
+		test = "dynet/en/srl/test.txt"
+
+		layers {
+			final {
+				inference = "greedy"
+			}
+		}
+	}
+}
+```
 
 ## Semantic Role Labeling
