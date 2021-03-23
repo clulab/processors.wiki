@@ -9,6 +9,7 @@
   * [Discourse Parsers Details](./Discourse-Parsers-Details)
   * [Training the Neural Network Parser](./Training-the-Neural-Network-Parser)
   * [Retraining CluProcessor](./Retraining-CluProcessor)
+  * [Accessing Files & Resources in Code](./Accessing-Files-&-Resources-in-Code)
 * Maintainers (--x)
   * [Pre-release notes](./Pre-release-notes)
   * [How to Publish a Repo](./How-to-Publish-a-Repo)
