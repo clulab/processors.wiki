@@ -20,13 +20,23 @@ and build a file name from there.
 
 Some calls that access files, most often executables, make use of the operating system's `$PATH` environment variable and it is sometimes help to double check its value:
 ```scala
-println(System.getenv("PATH"))
+println(System.getenv("PATH").split(java.io.File.pathSeparator).mkString("\n"))
 ```
 
 * Resources
 
+  Resources on the other hand, are more specific to Java/Scala, look more like URLs, and are meant to be read only via a stream interface.  They wouldn't generally be moved around, have names unknown at program build time, or even go missing.  If you have the `jar` file that is running your code, the resources should be right there in the same `jar file with it or in a different `jar` or `zip` file that is providing library-like support of the main program.  Your development tools should see to it that the resource is packaged in the `jar`, possibly by copying it from a file somewhere in the build environment.  The interface to resources is provided by methods in `ClassLoader`, which knows about how the program was started up and where class files can be found.  There are several ways to get ahold of a class loader and create a resource stream for reading the data:
+```scala
+this.getClass.getResourceAsStream("/resource.txt" )
+this.getClass.getClassLoader.getResourceAsStream("/resource.txt")
+Thread.currentThread.getContextClassLoader.getResourceAsStream("/resource.txt")
+```
+The semantics of these variations differ in how relative paths are treated and there can be differences between the result of `getClassLoader` and `getContextClassLoader`, apparently.  Sometimes problems can be diagnosed by checking where the class loader thinks it's operating, more or less its working directory:
+```scala
+println(this.getClass.getClassLoader.getResource("."))
+```
 
-
+**Add something about CLASSPATH and printing them.**
 
 ## Contents
 * Data
@@ -48,7 +58,6 @@ println(System.getenv("PATH"))
 * Scala
 * Java
 
-## as
 ## Closing
 * Manual
 * Automatic
