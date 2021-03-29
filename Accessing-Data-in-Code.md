@@ -1,13 +1,27 @@
 ## Introduction
 
-CLU Lab projects tend to involve lots of information that isn't source code.  Often this is just the "big" and "data" from Big Data that includes corpora, neural network models, and word embeddings where lots indicates size.  However, it can also mean many smaller pieces like grammar rules, stop word lists, ontologies, configuration files, and the like where lots refers to the the count.  Either way, and perhaps because of the wide range, managing this data is often not as straightforward as managing the code that uses it.  There are many choices to be made, quirks to be aware of, gotchas to avoid, formats to use, standards to meet, code to share, etc.  While advice abounds on the internet, it might not be obvious how it relates to local practices, so that is the emphasis of this work in progress.  Here's what you *might* need to be aware of when working with data.
+CLU Lab projects tend to involve **lots** of information that isn't source code.  Often this is just the "big" and "data" from Big Data that includes corpora, neural network models, and word embeddings where lots indicates size.  However, it can also mean many smaller pieces like grammar rules, stop word lists, ontologies, configuration files, and the like where lots refers to the the count.  Either way, and perhaps because of the wide range, managing this data is often not as straightforward as managing the code that uses it.  There are many choices to be made, quirks to be aware of, gotchas to avoid, formats to use, standards to meet, code to share, etc.  While advice abounds on the internet, it might not be obvious how it relates to local practices, so that is the emphasis of this work in progress.  Here's what you *might* need to be aware of when working with data.
 
 ## Access
 In the end, almost all the data we work with will end up in a file/document on the local disk.  Occasionally information is retrieved on the fly from a network, but that is not addressed here.  In part because we very often use Java/Scala, there is a distinction made between accessing the data as a file and accessing it as a resource.  It may be the very same data in each case, but the procedure for getting to it is different.
 
 * Files
 
-  This is less dependent on programming language, more related to the operating system, and generally more flexible.  It makes use of classes in `java.io` like `File` and `java.nio.file` like `Path` and `Files`.  There are lots of tutorials about it like [Basic I/O](https://docs.oracle.com/javase/tutorial/essential/io/index.html).  Something very important to remember is that finding a file is very dependent on the operating system $PATH and the current (or present) working directory.  If you try to access a file and get `null` returned or an exception thrown and especially if a relative path (like either file.txt or ./file.txt) is being used, it may be helpful to check
+  Files are less dependent on programming language, closely related to the operating system, and generally more flexible.  They can be erased, moved, copied, and read with random access.  Interfaces are provided through classes in `java.io` like `File` and `java.nio.file` like `Path` and `Files`.  There are lots of tutorials about them like [Basic I/O](https://docs.oracle.com/javase/tutorial/essential/io/index.html).  Something very important to remember is that finding a file is often dependent on the current (or present) working directory.  If you try to access a file and get `null` returned or an exception thrown and especially if you use a relative path (like either `file.txt` or `./file.txt`), it may be that the development environment is manipulating the working directory.  It may be helpful to check where `.` is with code like
+```scala
+println(new java.io.File(".").getAbsolutePath)
+```
+
+Something else to remember is that Java/Scala does not interpret `~` as your home directory.  To get that try
+```scala
+System.getProperty("user.home")
+```
+and build a file name from there.
+
+Some calls that access files, most often executables, make use of the operating system's `$PATH` environment variable and it is sometimes help to double check its value:
+```scala
+println(System.getenv("PATH"))
+```
 
 * Resources
 
