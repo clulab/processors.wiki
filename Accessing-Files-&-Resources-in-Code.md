@@ -45,8 +45,45 @@ Some(this.getClass.getClassLoader.asInstanceOf[java.net.URLClassLoader])
 `Jar` files are largely compatible with `zip` files, so one can usually change the file's extension to `.zip` and look inside the file for the resource in question.
 
 ## Path
+
+The location of a file or resource is often described using a string which has quite a bit of internal structure that needs to be parsed.  Something one runs into right away is the distinction between absolute and relative locations or paths.  Using the right one in the wrong place can be the cause of significant frustration.
+
 * Absolute
+
+Absolute paths generally begin with a `/`.  Even that statement includes a hedge because sometimes a `\` is called for.  For that matter, in some circumstances there might be a drive letter, think `C:\` or other device like `prn:` first, especially if the string is passed through to C++ code, and sometimes a protocol is added on the front of the string such as `file:` or `jar:`.  Generally the `/` works and Java/Scala will in most situations adjust it appropriately for the operating system.
+
+The thing to remember is that absolute paths should be avoided when accessing files and preferred when accessing resources.  One generally doesn't know how the hard drive of the person using your software is organized, so `/home/me` probably doesn't exist.  Places that do are probably not available for writing and maybe not even reading.  For locations such as `/tmp` there are special methods to use:
+```scala
+val file = java.io.File.createTempFile("temp", ".tmp")
+```
+
+With the resources, on the other hand, you should know how they are organized, since you are in charge of creating the `jar` file.  It's often easiest to use an absolute path because then you don't have to worry about what it's relative to.  Resources often reside during development in a file located relative to a project directory at `./src/main/resources/org/clulab/project/resource.txt`.  When the `jar` is eventually created, the resources should be at `/org/clulab/project/resource.txt`.
+
 * Relative
+
+Relative paths are the thing to use for files.  Generally users have some sort of home on their drive and are sitting in a subdirectory denoted by `.` in a path.  You can ask them to ensure that the location is writable so that you can create a file there or ask them to be in that place so that a file can be found and read there.
+
+It starts getting tricky when you don't want to force the user to go to a particular location to find files.  There's a tendency to try to use `~` as a kind of absolute path on a per user basis.  Unfortunately, that doesn't work in Java/Scala.  It's quite specific to the operating system and even a shell program.  To find the user's home directory, use code such as this in which Java has figured out where the home directory is located:
+```scala
+System.getProperty("user.home")
+```
+Be aware that lots of programs try to write files to the home directory, often hiding them using attributes or names beginning with a period, so that the storage device fills up even though other devices are available.  Consider other options such as allowing the user to specify file locations as command line parameters or, if necessary, environment variables, or include it in a configuration file.  In addition to not understanding `~`, Java generally does not understand strings like `$HOME/file.txt` and neither do some operating systems.  Windows, for example, is more likely to use `%HOMEDRIVE%` and `%HOMEPATH%`.  If you want to use the home directory, you'll probably need to build up a string in code such as
+```scala
+System.getProperty("user.home") + java.io.File.separator + "file.txt"
+```
+Here the `java.io.File.separator` is probably not necessary, depending on how the resulting string is used, and `/` could be used instead.  It is included for completeness and reference.
+
+Things get extra tricky when one wants to specify that a file or a resource is to be used.  Some of the lab's software is delivered with data stored as resources but allows the user to override the resource data with a file.  It is often infeasible to express the possibilities in a single string.  The resource should use an absolute path and the file should have a relative path.  In these situations, entries in a configuration file tend to look like
+```
+resourcePath = /org/clulab/glove/glove.840B.300d.10f
+filePath = ./glove/glove.840B.300d.10f
+```
+or
+```
+// path = /org/clulab/glove/glove.840B.300d.10f // use this for the resource
+path = ./glove/glove.840B.300d.10f // use this for the file
+```
+where one option or the other is commented out.
 
 ## Contents
 * Data
