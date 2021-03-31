@@ -22,7 +22,7 @@ Welcome to the `processors` wiki!  The pages here have been loosely divided into
 
   [Retraining CluProcessor](./Retraining-CluProcessor) does similarly for a processor.
 
-  [Accessing Files & Resources in Code](./Accessing-Files-&-Resources-in-Code) offers advice on how to incorporate external data into our Scala programs.
+  [Accessing Files & Resources in CLU Code](./Accessing-Files-&-Resources-in-CLU-Code) offers advice on how to incorporate external data into our Scala programs.
 
 * Maintainers (--x)
 
