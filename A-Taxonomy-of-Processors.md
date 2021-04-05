@@ -2,8 +2,8 @@ The hierarchy of Processor classes is described here, including those from other
 
 * `Processor` (trait, object org.clulab.processors) - Trait for all processors implementations. Key method here is `annotate`, which contains the entire annotation functionality of a given processors class
   * `ShallowNLPProcessor` (class, object `org.clulab.processors.shallownlp`) - performs only shallow analysis, which includes tokenization, POS tagging, and NER. Note that this class uses our own tokenizer, and POS tagger and NER from Stanford's CoreNLP.
-    * `CoreNLPProcessor` (class, object `org.clulab.processors.corenlp`) - this is a wrapper for the entire Stanford CoreNLP pipeline, including their constituent parser and coreference resolution. 
-      * BioNLPProcessor (class `org.clulab.processors.bionlp`) - customizes for biomedical texts
+    * `CoreNLPProcessor` (class, object `org.clulab.processors.corenlp`) - this is a wrapper for the entire Stanford CoreNLP pipeline, which contains their constituent parser and coreference resolution (on top of what `ShallowNLPProcessor` does). Use this class if you need the classic CoreNLP behavior. If you'd like to use their dependency parser use `FastNLPProcessor` instead.
+      * BioNLPProcessor (class `org.clulab.processors.bionlp`) - customizes `CoreNLPProcessor` for biomedical texts. This includes a new tokenizer that is better suited for biomedical texts, as well as a biomedical NER. This class resides in the `reach` project, not `processors`.
     * FastNLPProcessor (class, object org.clulab.processors.fastnlp) - adds dependency parser
       * FastNLPProcessorWithSemanticRoles (class org.clulab.processors.fastnlp) - provides semantic roles with internal CluProcessor
         * EidosEnglishProcessor (class org.clulab.wm.eidos) - adds EidosProcessor to superclass
