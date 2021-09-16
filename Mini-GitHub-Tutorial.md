@@ -3,6 +3,8 @@ How to Use Github for Processors
 
 1. Read a GitHub tutorial. There are many good ones on the web. The trickiest thing with Git is understanding branches. This tutorial might be helpful: http://git-scm.com/book/en/Git-Branching-Branching-Workflows. This is a more detailed tutorial, if you really want to understand how things work (although the instructions below might be sufficient for most things): http://ftp.newartisans.com/pub/git.from.bottom.up.pdf. 
 
+    If you want to push any changes you are going to make back to the origin (GitHub), you will need a GitHub account.  The account will come with a username and password which used to be sufficient credentials for a push.  As of 13 Aug. 2021, simple password authentication is [no longer supported](https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/) by GitHub.  A personal access token is used instead so that you don't have to type your real password into all sorts of git programs.  Generate a token to use from your GitHub account under Settings / Developer settings / Personal access tokens.  Use the token as the password when git requests one.
+
 2. To get a copy of [`processors`](https://github.com/clulab/processors) and start working with git, please follow these steps:
 
 ```bash
