@@ -26,6 +26,8 @@ credentials += Credentials(
 )
 ```
 
+[An alternative is described here](https://www.scala-sbt.org/1.x/docs/Using-Sonatype.html#step+3%3A+Credentials).
+
 * (Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager will be used to manage the publishing lifecycle. https://oss.sonatype.org/)
 
 ### Step 2: Install the `sbt-pgp` plugin and set credentials
