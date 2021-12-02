@@ -14,14 +14,16 @@ If you want to publish the changed version of a project locally, on your machine
 
 * Please request that this account be associated with the `clulab.org` organization. At this JIRA site, the "Community Support - Open Source Project Reposity Hosting (OSSRH)" project is where we can file an issue to request help, such as connecting a new Sonatype account to the our repositories. https://issues.sonatype.org/browse/OSSRH
 
-* Next, create a file to hold your Sonatype credentials: `~/.sbt/0.13/plugins/sonatype.sbt`
+* Next, create a file to hold your Sonatype credentials: `~/.sbt/1.0/sonatype.sbt`
 Add your credentials, from the Sonatype account you created in Step 1, to the credentials file:
 
-```
-credentials += Credentials("Sonatype Nexus Repository Manager",
-                                "oss.sonatype.org",
-                                "your-login",
-                                "your-password")
+```scala
+credentials += Credentials(
+  "Sonatype Nexus Repository Manager",
+  "oss.sonatype.org",
+  "your-login",
+  "your-password"
+)
 ```
 
 * (Once you have a Sonatype account and it is linked to the CLU Lab repositories, Sonatype's online Nexus Repository Manager will be used to manage the publishing lifecycle. https://oss.sonatype.org/)
@@ -30,7 +32,11 @@ credentials += Credentials("Sonatype Nexus Repository Manager",
 
 All artifacts, within a project which is released to Maven, must be signed. This plugin does the artifact signing work for us.
 * Install it by creating a plugin file: `~/.sbt/1.0/plugins/gpg.sbt` containing this plugin specification:
-`addSbtPlugin("com.jsuereth" % "sbt-pgp" % "2.0.0-M2")`
+
+```scala
+addSbtPlugin("com.github.sbt" % "sbt-pgp" % "2.1.2")
+```
+
 Additional installation information is available here: http://www.scala-sbt.org/sbt-pgp/
 
 ### Step 3: Create and Publish PGP keys
@@ -42,7 +48,8 @@ All project artifacts must be signed before the project can be released. The Nex
 * Instructions for using the GPG plugin are here: http://www.scala-sbt.org/sbt-pgp/usage.html  and instructions for installing and using the GnuPGP program are here: http://central.sonatype.org/pages/working-with-pgp-signatures.html and repeated here: http://blog.sonatype.com/2010/01/how-to-generate-pgp-signatures-with-maven/
 
 * Note that the crucial steps are: (1) generate a key pair and (2) publish the public key to one or more public key servers. While public keys are synced among key servers, the syncing process may take awhile. Using the plugin or the GnuPG program, you can easily publish your generated public key to several of the major key servers in rapid succession. For example, using GnuPG:
-```
+
+```bash
 $ gpg --list-keys
 /Users/joex/.gnupg/pubring.gpg
 --------------------------------
