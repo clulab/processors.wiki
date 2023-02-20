@@ -1,4 +1,19 @@
-Computer files are like household windows: after you open them, you have to close them.  You can’t just forget and you can’t get interrupted indefinitely and not get around to it.  Doors, drawbridges, graphic contexts, and network sockets work similarly.  Let’s call them all resources and what you do is release them.  That might not happen if you either a) forget to program the release() or b) the release code never gets called because the program gets interrupted by an exception and never gets around to it<sup>[*](details)</sup>.  Lucky for us, there are good ways of handling these issues.  Unfortunately, the number of ways to do this in Scala has sometimes been close to zero and at other times two or more.  This page describes the currently favored way to release resources in CLU Lab Scala code (and what to do if that’s not an option).
+# Short version
+
+Please write your code like this:
+
+```scala
+import scala.util.Using
+
+Using.resource(new PrintWriter("hello.txt")) { printWriter =>
+  // possible exception-throwing code
+  printWriter.println("Hello, World!")
+}
+```
+
+# Long version
+
+Computer files are like household windows: after you open them, you have to close them.  You can’t just forget and you can’t get interrupted indefinitely and not get around to it.  Doors, drawbridges, graphic contexts, and network sockets work similarly.  Let’s call them all resources and what you do is release them.  That might not happen if you either a) forget to program the release() or b) the release code never gets called because the program gets interrupted by an exception and never gets around to it<sup>[*](#*)</sup>.  Lucky for us, there are good ways of handling these issues.  Unfortunately, the number of ways to do this in Scala has sometimes been close to zero and at other times two or more.  This page describes the currently favored way to release resources in CLU Lab Scala code (and what to do if that’s not an option).
 
 
 You’d think it shouldn’t be a big deal.  Other (temporarily) more popular languages have standard techniques for the situation.  [Java code](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) generally looks like
@@ -37,7 +52,7 @@ Starting with Scala 2.13, a standard implementation, [Using](https://scala-lang.
 This renders our our custom libraries obsolete and their use is being discouraged if not deprecated.
 
 
-Consequently, Scala code in processors and throughout this CLU Lab [site](https://github.com/clulab) needing to release resources should whenever possible look like
+Consequently, whenever possible in processors and throughout this CLU Lab [site](https://github.com/clulab), **Scala code needing to release resources should look like this**:
 ```scala
 package org.clulab.examples
 
@@ -123,4 +138,5 @@ class ScalaTryFinallyExample {
   }
 }
 ```
+## *
 
