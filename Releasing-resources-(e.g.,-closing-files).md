@@ -73,10 +73,9 @@ or like
 ```scala
 package org.clulab.examples
 
-import java.io.PrintWriter
 import ai.lum.common.TryWithResources
 
-// try this in schema
+import java.io.PrintWriter
 
 class ScalaTryWithResourcesExample {
 
@@ -88,3 +87,32 @@ class ScalaTryWithResourcesExample {
   }
 }
 ```
+
+A more subtle possibility is that the resource needing to be released does not implement the [AutoCloseable](https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html) trait that enables integration into Using.  This is the case with [Source](https://scala-lang.org/files/archive/api/2.11.x/#scala.io.Source) in Scala 2.11.  This is the reason that you see `import org.clulab.scala.Using` in processors code.  This very slight variation on `scala.utils.Using` provides for an implicit conversion of [Source](https://scala-lang.org/files/archive/api/2.11.x/#scala.io.Source) to a [Releasable](https://scala-lang.org/api/3.2.1/scala/util/Using$$Releasable$.html#).  You might either create a similar alternative Using or just make the implicit object available where it is needed:
+```scala
+  implicit object MyClassReleaser extends Releasable[MyClass] {
+    override def release(resource: MyClass): Unit = resource.close
+  }
+```
+
+As a last resort, you can close() explicitly, but remember the try/finally.  Uses of close() in the project are audited, so be aware that others will be asking whether it really was a last resort and getting on your case.
+```scala
+package org.clulab.examples
+
+import java.io.PrintWriter
+
+class ScalaTryFinallyExample {
+
+  def sayHello(): Unit = {
+    val printWriter = new PrintWriter("hello.txt")
+    try {
+      // possible exception-throwing code
+      printWriter.println("Hello, World!")
+    }
+    finally {
+      printWriter.close()
+    }
+  }
+}
+```
+
