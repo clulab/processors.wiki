@@ -10,6 +10,7 @@
   * [Training the Neural Network Parser](./Training-the-Neural-Network-Parser)
   * [Retraining CluProcessor](./Retraining-CluProcessor)
   * [Accessing Files & Resources in CLU Code](./Accessing-Files-&-Resources-in-CLU-Code)
+  * [Releasing resources (e.g., closing files)](./Releasing-resources-(e.g.,-closing-files))
 * Maintainers (--x)
   * [Pre-release notes](./Pre-release-notes)
   * [How to Publish a Repo](./How-to-Publish-a-Repo)
