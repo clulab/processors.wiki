@@ -140,5 +140,4 @@ class ScalaTryFinallyExample {
 ```
 
 ## Note
-\* If you are lucky, Java will eventually (e.g., during garbage collection) call the resource's finalizer and it will call close() on the resource.  However, the finalizer may never be called, which will force the operating system to deal with the resource.  This can result in unflushed buffers and other strange behavior.  If you are unlucky, the unreleased resources will pile up while the program is running and exhaust the supply so that the program terminates prematurely.  Don't let this happen to you.
-
+\* On a good day, Java will eventually (e.g., during garbage collection) call the resource's finalizer and it will call close() on the resource.  However, the finalizer may never be called, which will force the operating system to deal with the resource.  This can result in unflushed buffers and other strange behavior.  On a bad day, unreleased resources will pile up while the program is running and exhaust the supply so that the program terminates prematurely.  Don't let your day be ruined.
