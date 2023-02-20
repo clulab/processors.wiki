@@ -2,6 +2,8 @@ Computer files are like household windows: after you open them, you have to clos
 
 You’d think it shouldn’t be a big deal.  Other (temporarily) more popular languages have standard techniques for the situation.  [Java code](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) generally looks like
 ```java
+package org.clulab.examples;
+
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
@@ -9,6 +11,7 @@ public class JavaUsingExample {
 
     void sayHello() throws FileNotFoundException {
         try (PrintWriter printWriter = new PrintWriter("hello.txt")) {
+            // possible exception-throwing code
             printWriter.println("Hello, World!");
         }
     }
@@ -17,15 +20,71 @@ public class JavaUsingExample {
 and [Python code](https://realpython.com/python-with-statement/) like
 ```python
 with open("hello.txt", mode="w") as file:
+    # possible exception-throwing code
     file.write("Hello, World!")
 ```
-Java includes explicit, in-your-face, checked exceptions that alerts the programmer of possible adverse conditions.  In this example, they are simply forwarded to the caller.  In Scala, the same exceptions can be thrown and forwarded, but it happens behind our backs, sometimes without the programmer’s awareness.  That makes it is easy to overlook the possibility of an explicit close() being missed in Scala.
+Java includes explicit, in-your-face, checked exceptions that alert the programmer of possible adverse conditions.  In this example, they are simply forwarded to the caller.  In Scala, the same exceptions can be thrown and forwarded, but it happens behind our backs, sometimes without the programmer’s awareness.  That makes it is easy to overlook the possibility of an explicit close() being missed in Scala.
 
 Unfortunately, Scala versions 2.11 and 2.12, which were the rage when much of processors was first written, did not come pre-supplied with a constructs like these.  As a result, close() has often been called manually (when not forgotten), possibly without a proper try/(catch/)finally construct, or we’ve written library code ([Closer](https://github.com/clulab/processors/blob/master/main/src/main/scala/org/clulab/utils/Closer.scala), [TryWithResources](https://github.com/lum-ai/common/blob/master/src/main/scala/ai/lum/common/TryWithResources.scala) to handle it.
 
-Starting with Scala 2.13, a standard implementation, [Using](https://scala-lang.org/files/archive/api/2.13.x/scala/util/Using$.html), is included in the Scala library.  Even better, this implementation has been backported to Scala 2.11 and 2.12 in a [compatability library](https://github.com/scala/scala-collection-compat) that is now included in processors via a dependency configured in [build.sbt](https://github.com/clulab/processors/blob/master/main/build.sbt):
+Starting with Scala 2.13, a standard implementation, [Using](https://scala-lang.org/files/archive/api/2.13.x/scala/util/Using$.html), is included in the Scala library.  Even better, this implementation has been backported to Scala 2.11 and 2.12 in a [compatibility library](https://github.com/scala/scala-collection-compat) that is now included in processors via a dependency configured in [build.sbt](https://github.com/clulab/processors/blob/master/main/build.sbt):
 ```
-"org.scala-lang.modules"     %% "scala-collection-compat"  % version
+"org.scala-lang.modules" %% "scala-collection-compat" % version
 ```
 This renders our our custom libraries obsolete and their use is being discouraged if not deprecated.
 
+Consequently, Scala code in processors and throughout this CLU Lab [site](https://github.com/clulab) needing to release resources should whenever possible look like
+```scala
+package org.clulab.examples
+
+import java.io.PrintWriter
+import scala.util.Using
+
+class ScalaUsingExample {
+
+  def sayHello(): Unit = {
+    Using.resource(new PrintWriter("hello.txt")) { printWriter =>
+      // possible exception-throwing code
+      printWriter.println("Hello, World!")
+    }
+  }
+}
+```
+
+Why the hedge?  When might this not apply?  One possibility is that compatibility library doesn’t fit the situation.  It may be too large or incompatible, for example.  In that case, please favor using one of the other library classes ([Closer](https://github.com/clulab/processors/blob/master/main/src/main/scala/org/clulab/utils/Closer.scala) or [TryWithResources](https://github.com/lum-ai/common/blob/master/src/main/scala/ai/lum/common/TryWithResources.scala)), copying it to your project if need be, over using close().  Your code might then look either like
+```scala
+package org.clulab.examples
+
+import org.clulab.utils.Closer.AutoCloser
+
+import java.io.PrintWriter
+
+class ScalaAutoCloseExample {
+
+  def sayHello(): Unit = {
+    new PrintWriter("hello.txt").autoClose { printWriter =>
+      // possible exception-throwing code
+      printWriter.println("Hello, World!")
+    }
+  }
+}
+```
+or like
+```scala
+package org.clulab.examples
+
+import java.io.PrintWriter
+import ai.lum.common.TryWithResources
+
+// try this in schema
+
+class ScalaTryWithResourcesExample {
+
+  def sayHello(): Unit = {
+    TryWithResources.using(new PrintWriter("hello.txt")) { printWriter =>
+    // possible exception-throwing code
+    printWriter.println("Hello, World!")
+    }
+  }
+}
+```
