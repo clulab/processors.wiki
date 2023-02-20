@@ -1,5 +1,6 @@
 Computer files are like household windows: after you open them, you have to close them.  You can’t just forget and you can’t get interrupted indefinitely and not get around to it.  Doors, drawbridges, graphic contexts, and network sockets work similarly.  Let’s call them all resources and what you do is release them.  That might not happen if you either a) forget to program the release() or b) the release code never gets called because the program gets interrupted by an exception and never gets around to it<sup>[*](details)</sup>.  Lucky for us, there are good ways of handling these issues.  Unfortunately, the number of ways to do this in Scala has sometimes been close to zero and at other times two or more.  This page describes the currently favored way to release resources in CLU Lab Scala code (and what to do if that’s not an option).
 
+
 You’d think it shouldn’t be a big deal.  Other (temporarily) more popular languages have standard techniques for the situation.  [Java code](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) generally looks like
 ```java
 package org.clulab.examples;
@@ -23,15 +24,18 @@ with open("hello.txt", mode="w") as file:
     # possible exception-throwing code
     file.write("Hello, World!")
 ```
-Java includes explicit, in-your-face, checked exceptions that alert the programmer of possible adverse conditions.  In this example, they are simply forwarded to the caller.  In Scala, the same exceptions can be thrown and forwarded, but it happens behind our backs, sometimes without the programmer’s awareness.  That makes it is easy to overlook the possibility of an explicit close() being missed in Scala.
+In each case, the resource (PrintWriter or file) will get closed (if ever opened) even if an exception gets thrown, despite there being no close() around.  Java includes explicit, in-your-face, checked exceptions that alert the programmer of possible exceptions being thrown.  In this example, they are simply forwarded to the caller.  In Scala, the same exceptions can be thrown and forwarded, but it happens behind our backs, sometimes without the programmer’s awareness.  That makes it is easy to overlook the possibility of an explicit close() being missed in Scala.
+
 
 Unfortunately, Scala versions 2.11 and 2.12, which were the rage when much of processors was first written, did not come pre-supplied with a constructs like these.  As a result, close() has often been called manually (when not forgotten), possibly without a proper try/(catch/)finally construct, or we’ve written library code ([Closer](https://github.com/clulab/processors/blob/master/main/src/main/scala/org/clulab/utils/Closer.scala), [TryWithResources](https://github.com/lum-ai/common/blob/master/src/main/scala/ai/lum/common/TryWithResources.scala) to handle it.
+
 
 Starting with Scala 2.13, a standard implementation, [Using](https://scala-lang.org/files/archive/api/2.13.x/scala/util/Using$.html), is included in the Scala library.  Even better, this implementation has been backported to Scala 2.11 and 2.12 in a [compatibility library](https://github.com/scala/scala-collection-compat) that is now included in processors via a dependency configured in [build.sbt](https://github.com/clulab/processors/blob/master/main/build.sbt):
 ```
 "org.scala-lang.modules" %% "scala-collection-compat" % version
 ```
 This renders our our custom libraries obsolete and their use is being discouraged if not deprecated.
+
 
 Consequently, Scala code in processors and throughout this CLU Lab [site](https://github.com/clulab) needing to release resources should whenever possible look like
 ```scala
@@ -50,6 +54,7 @@ class ScalaUsingExample {
   }
 }
 ```
+
 
 Why the hedge?  When might this not apply?  One possibility is that compatibility library doesn’t fit the situation.  It may be too large or incompatible, for example.  In that case, please favor using one of the other library classes ([Closer](https://github.com/clulab/processors/blob/master/main/src/main/scala/org/clulab/utils/Closer.scala) or [TryWithResources](https://github.com/lum-ai/common/blob/master/src/main/scala/ai/lum/common/TryWithResources.scala)), copying it to your project if need be, over using close().  Your code might then look either like
 ```scala
@@ -88,12 +93,15 @@ class ScalaTryWithResourcesExample {
 }
 ```
 
-A more subtle possibility is that the resource needing to be released does not implement the [AutoCloseable](https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html) trait that enables integration into Using.  This is the case with [Source](https://scala-lang.org/files/archive/api/2.11.x/#scala.io.Source) in Scala 2.11.  This is the reason that you see `import org.clulab.scala.Using` in processors code.  This very slight variation on `scala.utils.Using` provides for an implicit conversion of [Source](https://scala-lang.org/files/archive/api/2.11.x/#scala.io.Source) to a [Releasable](https://scala-lang.org/api/3.2.1/scala/util/Using$$Releasable$.html#).  You might either create a similar alternative Using or just make the implicit object available where it is needed:
+
+A more subtle possibility is that the resource needing to be released does not implement the [AutoCloseable](https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html) trait that enables integration into Using.  This is the case with [Source](https://scala-lang.org/files/archive/api/2.11.x/#scala.io.Source) in Scala 2.11.  This is the reason that you see `import org.clulab.scala.Using` in processors code.  This very slight variation on `scala.utils.Using` provides for an implicit conversion of a [Source](https://scala-lang.org/files/archive/api/2.11.x/#scala.io.Source) to a [Releasable](https://scala-lang.org/api/3.2.1/scala/util/Using$$Releasable$.html#).  You might either create a similar alternative Using or just make the implicit object available where it is needed:
 ```scala
   implicit object MyClassReleaser extends Releasable[MyClass] {
     override def release(resource: MyClass): Unit = resource.close
   }
 ```
+These instructions will have to be updated if this change is made directly to the compatibility library.
+
 
 As a last resort, you can close() explicitly, but remember the try/finally.  Uses of close() in the project are audited, so be aware that others will be asking whether it really was a last resort and getting on your case.
 ```scala
