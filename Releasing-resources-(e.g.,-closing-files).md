@@ -13,7 +13,7 @@ Using.resource(new PrintWriter("hello.txt")) { printWriter =>
 
 # Long version
 
-Computer files are like household windows: after you open them, you have to close them.  You can’t just forget and you can’t get interrupted indefinitely and not get around to it.  Doors, drawbridges, graphic contexts, and network sockets work similarly.  Let’s call them all resources and what you do is release them.  That might not happen if you either a) forget to program the release() or b) the release code never gets called because the program gets interrupted by an exception and never gets around to it<sup>[*](##*)</sup>.  Lucky for us, there are good ways of handling these issues.  Unfortunately, the number of ways to do this in Scala has sometimes been close to zero and at other times two or more.  This page describes the currently favored way to release resources in CLU Lab Scala code (and what to do if that’s not an option).
+Computer files are like household windows: after you open them, you have to close them.  You can’t just forget and you can’t get interrupted indefinitely and not get around to it.  Doors, drawbridges, graphic contexts, and network sockets work similarly.  Let’s call them all resources and what you do is release them.  That might not happen if you either a) forget to program the release() or b) the release code never gets called because the program gets interrupted by an exception and never gets around to it<sup>[*](#note)</sup>.  Lucky for us, there are good ways of handling these issues.  Unfortunately, the number of ways to do this in Scala has sometimes been close to zero and at other times two or more.  This page describes the currently favored way to release resources in CLU Lab Scala code (and what to do if that’s not an option).
 
 
 You’d think it shouldn’t be a big deal.  Other (temporarily) more popular languages have standard techniques for the situation.  [Java code](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html) generally looks like
@@ -138,5 +138,8 @@ class ScalaTryFinallyExample {
   }
 }
 ```
-## *
+
+## Note
+
+If you are lucky, Java will eventually (e.g., during garbage collection) call the resource's finalizer and it will call close() on the resource.  However, the finalizer may never be called, which will force the operating system to deal with the resource.  This can result in unflushed buffers and other strange behavior.  If you are unlucky, the unreleased resources will pile up while the program is running and exhaust the supply so that the program terminates prematurely.  Don't let this happen to you.
 
