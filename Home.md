@@ -24,7 +24,9 @@ Welcome to the `processors` wiki!  The pages here have been loosely divided into
 
   [Accessing Files & Resources in CLU Code](./Accessing-Files-&-Resources-in-CLU-Code) offers advice on how to incorporate external data into our Scala programs.
 
-  [Releasing resources (e.g., closing files)](./Releasing-resources-(e.g.,-closing-files)) offers coding tips on how to do this properly
+  [Releasing Resources (e.g., closing files)](./Releasing-Resources-(e.g.,-closing-files)) offers coding tips on how to do this properly
+
+  [Serializing Mentions](./wiki/Serializing-Mentions) explains how this is and should be done.
 
 * Maintainers (--x)
 
