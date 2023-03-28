@@ -1,18 +1,43 @@
-This is a placeholder
+The [org.clulab.odin](https://github.com/clulab/processors/tree/master/main/src/main/scala/org/clulab/odin) package of this project defines a class hierarchy of Mentions.
 
-Class diagram:
+* [Mention](https://github.com/clulab/processors/blob/c118028161c7f7c829a8b0dfd43c88cf3d5a4a5b/main/src/main/scala/org/clulab/odin/Mention.scala#L12)
+    * TextBoundMention
+    * EventMention
+    * RelationMention
+    * CrossSentenceMention
 
+Other CLU Lab projects like [reach](https://github.com/clulab/reach) extend this hierarchy.
+
+* TextBoundMention
+    * BioTextBoundMention
+        * CorefTextBoundMention
+* EventMention
+    * BioEventMention
+        * CorefEventMention
+* RelationMention
+    * BioRelationMention
+        * CorefRelationMention
+
+These mentions and other ones not yet invented need to be serialized and/or exported in various formats, most notably JSON, but also others which we don't even know about yet.  This should be accomplished with as little change to the Mentions as possible, preferably none, and with little or no effect of one serialization format on others.  This page describes how that has been arranged.
+
+## Class Diagram
 
 ![class](https://user-images.githubusercontent.com/8679738/228069395-aa69349b-08cb-4b5e-9d8f-97885f9fd0d6.png)
 
+* Mentions themselves don't know anything about JSON serialization or any other format except for standard Java object serialization.
+* All fields that need to be serialized are public so that they can be accessed by wrapper classes.
+* For each format to be supported, each Mention class should have a "wrapper" class specific to that Mention which supports the serialization format.  In this example, MentionOps classes support JSON serialization by converting mentions via jsonAST() to JValues and then via json() to Strings.
+* Since this kind of JSON serialization is part of processors, it is considered the "native" format.  Other formats can be supported with, for example, JsonldOps for JSON-LD.
+* Generally, something needs to be able to convert a generic Mention to the specific kind of MentionOps for that mention without it being the Mention itself.  In this case it is the companion object MentionOps and specifically its apply() method.
+* Once a MentionOps has been obtained for a Mention, if ever that Mention itself contains a mention, the MentionOps.asMentionOps() is called on it to obtain the next MentionOps.  This method can be overridden in subclasses to obtain the correct kind of MentionOps for subclasses of Mentions.
+* MentionOps has methods to take care of the recursion for arguments (argsAST) and paths (pathsAST) in its subclasses.
+* In the implementation of MentionOps, a documentEquivalenceHash is used.  Although various fields of a Document are mutable, can change, and therefore can invalidate the hash, it is assumed that they don't change during serialization.
+* If something is serializing many Mentions and knows that they all come from the same Document, it can cache the documentEquivalenceHashes somewhere and arrange for the specialized MentionOps class to consult the hash rather than recalculating.
+* The conversion of a Mention to MentionOps is no longer implicit.  Package objects are also no longer used for this kind of serialization.
 
+## Sequence Diagram
 
-
-
-
-Sequence diagram:
-
-![sequence](https://user-images.githubusercontent.com/8679738/228069415-77d2604e-5788-4a39-990b-58df5ae69012.png)
+![sequence](https://user-images.githubusercontent.com/8679738/228082661-ed0f0716-bb1c-4e96-9b9c-5579ee13865f.png)
 
 1. Something, called Client here, arranges to acquire a reference to a Mention, in this example an EventMention.  This could be a straightforward as generating an instance with the new operator.
 1. The client acquires the reference.  In the general case, the client will not know exactly what kind of Mention it has.  It could be any subclass of Mention.
