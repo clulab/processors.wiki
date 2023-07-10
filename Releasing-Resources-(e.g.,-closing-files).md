@@ -115,8 +115,7 @@ A more subtle possibility is that the resource needing to be released does not i
     override def release(resource: MyClass): Unit = resource.close
   }
 ```
-These instructions will have to be updated if this change is made directly to the compatibility library.
-
+These instructions will have to be updated if this change is made directly to the compatibility library.  *Indeed, as of version 2.10.0, the change has been incorporated into the scala-collection-compat library so that it is possible to automatically close a Source from Using.resource() without resorting to the extraordinary measures described.  They could still pertain, however, if you aren't using the library.*
 
 As a last resort, you can close() explicitly, but remember the try/finally.  Uses of close() in the project are audited, so be aware that others will be asking whether it really was a last resort and getting on your case.
 ```scala
