@@ -13,7 +13,7 @@ git clone https://github.com/clulab/processors.git
 
 Similar instructions exist for all other projects hosted in GitHub.
 
-3. By default you will be in the `master` branch. To see what local branches you have, and which one you are in, type (the branch marked with "*" is the branch you are in):
+3. By default you will be in the `main` (or `master` in older projects) branch. To see what local branches you have, and which one you are in, type (the branch marked with "*" is the branch you are in):
 
 ```bash
 git branch
@@ -40,33 +40,33 @@ You might find [these tips on good commit messages](https://chris.beams.io/posts
 git push origin my-new-branch
 ```
 
-7. When your changes are ready to be merged into the `master` branch, check with your advisor about which protocol to use. For some projects that are more sensitive (e.g., `processors` or `reach`) merges into the `master` branch are handled using `pull requests`. Follow step 8 if you are in this situation. For other projects, merging into `master` may be directly allowed. In this situation, skip step 8 and follow step 9.
+7. When your changes are ready to be merged into the `main` branch, check with your advisor about which protocol to use. For some projects that are more sensitive (e.g., `processors` or `reach`) merges into the `main` branch are handled using `pull requests`. Follow step 8 if you are in this situation. For other projects, merging into `main` may be directly allowed. In this situation, skip step 8 and follow step 9.
 
-8. If your supervisor indicated that your contributions must be merged into the `master` branch using a `pull request`, please follow the instructions in this page to initiate one: https://help.github.com/articles/using-pull-requests/ 
+8. If your supervisor indicated that your contributions must be merged into the `main` branch using a `pull request`, please follow the instructions in this page to initiate one: https://help.github.com/articles/using-pull-requests/ 
 
-9. If your supervisor allows direct merging into the `master` branch, do:
+9. If your supervisor allows direct merging into the `main` branch, do:
 
-	`git co master` (which switches to your local master branch)
+	`git checkout main` (which switches to your local main branch)
 
-	`git pull origin master` (which updates the local master with changes published in the remote master)
+	`git pull origin main` (which updates the local main with changes published in the remote main)
 
-	`git merge my-new-branch` (merge your local branch into local master. **Resolve any conflicts reported by git here, if necessary.**)
+	`git merge my-new-branch` (merge your local branch into local main. **Resolve any conflicts reported by git here, if necessary.**)
 
-	`git commit -a` (commit the merged master locally. **Summarize the changes made in your branch in the commit comments.** Note: this step is not necessary if the merge above completed successfully without any manual editing.)
+	`git commit -a` (commit the merged main locally. **Summarize the changes made in your branch in the commit comments.** Note: this step is not necessary if the merge above completed successfully without any manual editing.)
 
-	`git push origin master` (push the updated local master to remote master)
+	`git push origin main` (push the updated local main to remote main)
 
 
 General Best-practice Rules for Github
 ======================================
 
-* It is important to keep the remote master (`origin master`) clean. That means, do not merge your branch back into master if it's not in a stable state. **Unit tests must always pass in the master branch!**
+* It is important to keep the remote main (`origin main`) clean. That means, do not merge your branch back into main if it's not in a stable state. **Unit tests must always pass in the main branch!**
 
-* It is important to create a separate branch for every major change (i.e., research idea) you make. Merge branches back into master as soon possible, but only when: (a) the idea was proven to work, and (b) see previous rule.
+* It is important to create a separate branch for every major change (i.e., research idea) you make. Merge branches back into main as soon possible, but only when: (a) the idea was proven to work, and (b) see previous rule.
 
-* Do not create too many levels of branching, that is, branches spin-off from another branch. Keep your branch structure as flat as possible, ideally a one-level tree where every branch is a child of "master".
+* Do not create too many levels of branching, that is, branches spin-off from another branch. Keep your branch structure as flat as possible, ideally a one-level tree where every branch is a child of "main".
 
-* Use your remote branch (step 6 in the previous section) as a place to backup your changes before merging back into master.
+* Use your remote branch (step 6 in the previous section) as a place to backup your changes before merging back into main.
 
 Useful Tips
 ===========
