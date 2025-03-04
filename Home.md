@@ -12,8 +12,6 @@ Welcome to the `processors` wiki!  The pages here have been loosely divided into
 
   [The Akka based CoreNLP Processor Server](./The-Akka-based-CoreNLP-Processor-Server) describes the `processors` server which was available until v8.
 
-  [Debugging](./Debugging) includes tips on what to do if your rules don't work.
-
 * Developers (-w-)
 
   [Converting from Penn Treebank to Basic Stanford Dependencies](./Converting-from-Penn-Treebank-to-Basic-Stanford-Dependencies) explains this procedure.
@@ -29,6 +27,8 @@ Welcome to the `processors` wiki!  The pages here have been loosely divided into
   [Releasing Resources (e.g., closing files)](./Releasing-Resources-(e.g.,-closing-files)) offers coding tips on how to do this properly
 
   [Serializing Mentions](./wiki/Serializing-Mentions) explains how this is and should be done.
+
+  [Debugging](./Debugging) includes tips on what to do if your rules don't work.
 
 * Maintainers (--x)
 
