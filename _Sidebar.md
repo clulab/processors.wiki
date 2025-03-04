@@ -4,6 +4,7 @@
   * [A Taxonomy of Processors](./A-Taxonomy-of-Processors)
   * [Quick Notes on Starting with Processors Classifiers](./Quick-Notes-on-Starting-with-Processors-Classifiers)
   * [The Akka based CoreNLP Processor Server](./The-Akka-based-CoreNLP-Processor-Server)
+  * [Debugging](./Debugging)
 * Developers (-w-)
   * [Converting from Penn Treebank to Basic Stanford Dependencies](./Converting-from-Penn-Treebank-to-Basic-Stanford-Dependencies)
   * [Discourse Parsers Details](./Discourse-Parsers-Details)
