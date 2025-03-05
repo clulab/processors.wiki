@@ -1,10 +1,3 @@
----
-title: Debugging
-parent: Odin
-has_children: false
-nav_order: 1
----
-
 # Debugging
 
 ## Introduction
