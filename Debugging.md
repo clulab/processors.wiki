@@ -8,7 +8,7 @@ Alternatives to the built-in debugger include "printf" debugging where one inser
 
 Other similar debugging possibilities include the processors [webapp](https://processors.clulab.org), which will product an HTML visualization of sentences and mentions with the currently preinstalled grammars and named entities or can be rebuilt locally to support your own.  There is also the command line interface (CLI) provided by [CommandLineInterface](https://github.com/clulab/processors/blob/master/apps/src/main/scala/org/clulab/processors/apps/CommandLineInterface.scala) that will processes sentences and show the results.  The Odin debugger borrows presentations from these other tools so that you will hopefully not need to use more than one.
 
-Unlike the webapp and CLI program, the debugger is not a stand-alone application and needs to be integrated into a programming project and activated (similar to printf debugging).  Afterwards, the output requires some interpretation and familiarity with Odin concepts and terminology.  Nevertheless, it should be easier to deal with than IDE's debugger or printf.  The very bottom of this document includes sample [output](##output) so that you have a preview.
+Unlike the webapp and CLI program, the debugger is not a stand-alone application and needs to be integrated into a programming project and activated (similar to printf debugging).  Afterwards, the output requires some interpretation and familiarity with Odin concepts and terminology.  Nevertheless, it should be easier to deal with than IDE's debugger or printf.  The very bottom of this document includes sample [output](Debugging##output) so that you have a preview.
 
 ## Installation
 
