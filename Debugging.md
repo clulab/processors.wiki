@@ -1,12 +1,3 @@
----
-title: Debugging
-parent: Odin
-has_children: false
-nav_order: 1
----
-
-# Debugging
-
 ## Introduction
 
 Odin rules are great when they work as expected, but when the unexpected happens, it can be difficult to sort out what has gone wrong.  This can occur when rules encounter text with unexpected vocabulary or syntax, when the tokenizer or parser makes a mistake resulting in non-word tokens or part-of-speech errors, when your rule doesn't really say what you think it does, when rules start to interact in strange ways, etc.  These are times when a debugger can come in handy.
